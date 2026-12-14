@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>§ 3.1 Օքսիդներ․ Բաղադրությունը և դասակարգումը — Քիմիա 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --on-secondary-container: #2e1a28;
+      --tertiary: #0096cc;
+      --tertiary-container: #dcf4fc;
+      --on-tertiary-container: #103c52;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts (Armenian first) */
+      --font-headline: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.30);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --shadow-error: 0 4px 16px rgb(197 48 48 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.03125rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Top Header & Scoreboard */
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hero-title-wrap {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-card.accent-pink {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .stat-card.accent-sky {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+    }
+    .stat-card.accent-grape {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .stat-value {
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .stat-value em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Reference Drawer */
+    .cheat-sheet {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .cheat-sheet[hidden] { display: none; }
+    .cheat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .cheat-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .cheat-box strong { color: var(--primary); }
+    .formula-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    /* Section Navigation */
+    .nav-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+    }
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .nav-tab-top {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .nav-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .nav-tab.active .nav-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-score {
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.9;
+    }
+    .nav-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* Section Workspace */
+    .exercise-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .exercise-panel[hidden] { display: none; }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px solid var(--surface-container-high);
+    }
+    .section-header-text {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 64ch;
+    }
+    .section-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Segmented sub-switch */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .feedback-banner[hidden] { display: none; }
+    .feedback-banner.ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .feedback-banner.err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-banner.info {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* === SECTION 1: MATCH / CLASSIFY === */
+    .chip-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      min-height: 76px;
+      align-items: center;
+    }
+    .oxide-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.08rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .oxide-chip:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .oxide-chip.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+      transform: var(--pop-scale);
+    }
+    .oxide-chip.placed-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      box-shadow: none;
+      cursor: default;
+    }
+    .oxide-chip.placed-ok:hover { transform: none; }
+
+    .buckets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .bucket-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px dashed var(--outline);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      min-height: 220px;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .bucket-card:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .bucket-card.ready-target {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .bucket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .bucket-badge {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .bucket-badge.basic {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .bucket-badge.acidic {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Pair matching grid */
+    .pair-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .pair-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .pair-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sky);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pair-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+    }
+    .pair-btn.selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape-deep);
+    }
+    .pair-btn.matched {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+      box-shadow: none;
+      cursor: default;
+    }
+    .pair-btn.wrong-flash {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    /* === SECTION 2: NAMING === */
+    .naming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .q-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      box-shadow: var(--shadow-grape);
+    }
+    .q-card.solved {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-positive);
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .formula-hero {
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.15rem);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+    .q-tag {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+    .q-tag.done {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .options-col {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      transform: translateX(3px);
+      border-color: var(--primary);
+    }
+    .opt-btn.correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .opt-btn.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .hint-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .hint-box[hidden] { display: none; }
+
+    /* Typing mode inside Section 2 */
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      outline: 3px solid var(--primary-container);
+      outline-offset: 1px;
+    }
+    .roman-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .roman-chip {
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .roman-chip:hover {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    /* === SECTION 3: FILL IN THE BLANKS === */
+    .blanks-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .blank-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+    .blank-card.solved {
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-positive);
+    }
+    .blank-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 100px;
+      padding: var(--space-xs) var(--space-md);
+      margin: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 900;
+      vertical-align: baseline;
+    }
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-pill:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .choice-pill.correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .choice-pill.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    /* === SECTION 4: FORMULA BUILDER === */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .challenge-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .chal-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .chal-btn:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .chal-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .chal-btn.solved {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .chal-btn.active.solved {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .builder-workbench {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+    }
+    .formula-stage {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .formula-display {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .elem-unit {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .oa-sup {
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .oa-sup.ox {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .sub-num {
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-weight: 900;
+      margin-left: 1px;
+    }
+    .balance-pill {
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .balance-pill.balanced {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .step-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 800;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .stepper-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .stepper-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stepper-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .step-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-full);
+      border: none;
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-pink);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .step-circle:hover { transform: var(--pop-scale); }
+    .step-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Footer */
+    .source-footer {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-xs);
+    }
+
+    /* Container queries & responsive breakpoints */
+    .exercise-wrap { container-type: inline-size; }
+    @container (max-width: 680px) {
+      .buckets-grid, .pair-board, .builder-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 780px) {
+      .nav-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel, .exercise-panel { padding: var(--space-md); }
+      .nav-strip { grid-template-columns: 1fr; }
+      .buckets-grid, .pair-board, .builder-layout, .challenge-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HERO & LIVE SCOREBOARD -->
+    <header class="hero-panel">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <span class="kicker">Քիմիա 8 · § 3.1 – 3.2</span>
+          <h1 class="display">Օքսիդներ․ <em>բաղադրությունը</em> և դասակարգումը</h1>
+          <p class="muted" style="margin:0;">
+            Անցի՛ր 4 գործնական վարժությունները՝ օքսիդների տեսակները տարբերելու, ճիշտ անվանելու, ռեակցիաները լրացնելու և բանաձևեր կազմելու համար։
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-cheat" onclick="toggleCheatSheet()" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Տեսական հուշաթերթիկ
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all" onclick="handleResetAll(this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Սկսել նորից
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card accent-pink">
+          <span class="stat-label">Ընդհանուր միավոր</span>
+          <div class="stat-value tabular"><em id="total-score">0</em> / <span id="total-max">54</span></div>
+          <span class="muted" style="font-size:0.84rem;" id="score-caption">Սկսիր ցանկացած վարժությունից</span>
+        </div>
+        <div class="stat-card accent-sky">
+          <span class="stat-label">Ընդհանուր առաջընթաց</span>
+          <div class="stat-value tabular" id="total-percent">0%</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="total-progress-fill"></div>
+          </div>
+        </div>
+        <div class="stat-card accent-grape">
+          <span class="stat-label">Ճիշտ պատասխանների շարք</span>
+          <div class="stat-value tabular"><span id="streak-val">0</span> <span style="font-size:1rem;font-weight:700;color:var(--on-surface-variant);">անընդմեջ</span></div>
+          <span class="muted" style="font-size:0.84rem;">Լավագույն արդյունքը՝ <strong id="best-streak">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- COLLAPSIBLE CHEAT SHEET -->
+    <section class="cheat-sheet" id="cheat-sheet" hidden aria-label="Տեսական հուշաթերթիկ">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+        <h2>Հիմնական կանոնները (§ 3.1 – 3.2)</h2>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleCheatSheet()">Փակել</button>
+      </div>
+      <div class="cheat-grid">
+        <div class="cheat-box">
+          <strong>Ի՞նչ է օքսիդը</strong>
+          <span>Թթվածին պարունակող երկտարր միացություն է, որում թթվածինը ցուցաբերում է <b>–2</b> օքսիդացման աստիճան։</span>
+          <div class="formula-pill-row">
+            <span class="mini-pill">ՕԱ(O) = –2</span>
+            <span class="mini-pill">2 տարր</span>
+          </div>
+        </div>
+        <div class="cheat-box">
+          <strong>Հիմնային օքսիդներ</strong>
+          <span>Գոյանում են <b>մետաղներից</b>, և դրանց համապատասխանում են <b>հիմքեր</b>։ Թթուների հետ առաջացնում են աղ և ջուր։</span>
+          <div class="formula-pill-row">
+            <span class="mini-pill">Na₂O</span><span class="mini-pill">K₂O</span><span class="mini-pill">Li₂O</span><span class="mini-pill">CaO</span><span class="mini-pill">MgO</span><span class="mini-pill">FeO</span><span class="mini-pill">Fe₂O₃</span><span class="mini-pill">CuO</span>
+          </div>
+        </div>
+        <div class="cheat-box">
+          <strong>Թթվային և անտարբեր օքսիդներ</strong>
+          <span>Գոյանում են <b>ոչմետաղներից</b> (և բարձր ՕԱ մետաղներից՝ Mn₂O₇), համապատասխանում են <b>թթուներ</b>։ Անտարբեր են՝ CO, NO, N₂O։</span>
+          <div class="formula-pill-row">
+            <span class="mini-pill">CO₂</span><span class="mini-pill">SO₂</span><span class="mini-pill">SO₃</span><span class="mini-pill">P₂O₅</span><span class="mini-pill">SiO₂</span><span class="mini-pill">Cl₂O₇</span><span class="mini-pill">N₂O₅</span>
+          </div>
+        </div>
+        <div class="cheat-box">
+          <strong>Անվանում և բանաձևի կազմում</strong>
+          <span>Անվանելիս՝ տարրի անուն + «օքսիդ»։ Փոփոխական ՕԱ-ի դեպքում փակագծում նշվում է հռոմեական թիվ (օր.՝ երկաթի(III) օքսիդ)։ Բանաձև կազմելիս գտնում են ՕԱ-ների <b>ԱՓԲ-ն</b>։</span>
+          <div class="formula-pill-row">
+            <span class="mini-pill">Cl(+7) O(–2) → ԱՓԲ=14 → Cl₂O₇</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-SECTION NAVIGATION -->
+    <nav class="nav-strip" aria-label="Վարժությունների բաժիններ">
+      <button type="button" class="nav-tab active" id="tab-sec1" onclick="switchSection('sec1')">
+        <div class="nav-tab-top">
+          <span class="nav-num">Վարժություն 1</span>
+          <span class="nav-score" id="badge-sec1">0/24</span>
+        </div>
+        <span class="nav-title">Գտիր զույգը</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-sec2" onclick="switchSection('sec2')">
+        <div class="nav-tab-top">
+          <span class="nav-num">Վարժություն 2</span>
+          <span class="nav-score" id="badge-sec2">0/10</span>
+        </div>
+        <span class="nav-title">Անվանիր</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-sec3" onclick="switchSection('sec3')">
+        <div class="nav-tab-top">
+          <span class="nav-num">Վարժություն 3</span>
+          <span class="nav-score" id="badge-sec3">0/12</span>
+        </div>
+        <span class="nav-title">Բացթողումների լրացում</span>
+      </button>
+      <button type="button" class="nav-tab" id="tab-sec4" onclick="switchSection('sec4')">
+        <div class="nav-tab-top">
+          <span class="nav-num">Վարժություն 4</span>
+          <span class="nav-score" id="badge-sec4">0/8</span>
+        </div>
+        <span class="nav-title">Կազմիր բանաձև</span>
+      </button>
+    </nav>
+
+    <div class="exercise-wrap">
+      <!-- ==================== SECTION 1: MATCH PAIRS / CLASSIFICATION ==================== -->
+      <section class="exercise-panel" id="panel-sec1" aria-labelledby="h-sec1">
+        <div class="section-header">
+          <div class="section-header-text">
+            <h2 id="h-sec1">1. Գտիր զույգը և դասակարգիր օքսիդները</h2>
+            <p class="muted" style="margin:0;">Ընտրիր օքսիդի տեսակը (հիմնային կամ թթվային) կամ համապատասխանեցրու բանաձևը իր ճիշտ անվանման հետ։</p>
+          </div>
+          <div class="section-controls">
+            <div class="segmented" role="tablist" aria-label="Ենթաառաջադրանք">
+              <button type="button" class="seg-btn active" id="s1-mode-sort" onclick="setSec1Mode('sort')">Դասակարգում (12)</button>
+              <button type="button" class="seg-btn" id="s1-mode-pair" onclick="setSec1Mode('pair')">Բանաձև ↔ Անուն (12)</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetSection1()">Թարմացնել բաժինը</button>
+          </div>
+        </div>
+
+        <div class="feedback-banner info" id="s1-feedback">
+          <span>Սեղմիր օքսիդի քարտի վրա, ապա՝ համապատասխան խմբի վրա (Հիմնային կամ Թթվային)։</span>
+        </div>
+
+        <!-- Submode A: Classification -->
+        <div id="s1-sort-view" style="display:grid;gap:var(--space-lg);">
+          <div>
+            <span class="field-label" style="display:block;margin-bottom:var(--space-xs);">Տեղաբաշխման ենթակա օքսիդներ</span>
+            <div class="chip-pool" id="s1-pool"></div>
+          </div>
+
+          <div class="buckets-grid">
+            <div class="bucket-card" id="bucket-basic" role="button" tabindex="0" onclick="placeInBucket('basic')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();placeInBucket('basic');}">
+              <div class="bucket-head">
+                <h3>Հիմնային օքսիդներ</h3>
+                <span class="bucket-badge basic" id="count-basic">0</span>
+              </div>
+              <p class="muted" style="margin:0;font-size:0.88rem;">Մետաղների օքսիդներ են, որոնց համապատասխանում են հիմքեր (օր.՝ Na₂O → NaOH)։</p>
+              <div class="bucket-items" id="items-basic"></div>
+            </div>
+
+            <div class="bucket-card" id="bucket-acidic" role="button" tabindex="0" onclick="placeInBucket('acidic')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();placeInBucket('acidic');}">
+              <div class="bucket-head">
+                <h3>Թթվային օքսիդներ</h3>
+                <span class="bucket-badge acidic" id="count-acidic">0</span>
+              </div>
+              <p class="muted" style="margin:0;font-size:0.88rem;">Ոչմետաղների և բարձր ՕԱ մետաղների օքսիդներ են, համապատասխանում են թթուներ (օր.՝ SO₃ → H₂SO₄)։</p>
+              <div class="bucket-items" id="items-acidic"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submode B: Formula-Name Matching -->
+        <div id="s1-pair-view" hidden style="display:grid;gap:var(--space-md);">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+            <span class="muted">Ընտրիր ձախից քիմիական բանաձևը, ապա աջից՝ նրա ճիշտ անվանումը։</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="pair-set-0" onclick="setPairSet(0)">Խումբ Ա</button>
+              <button type="button" class="seg-btn" id="pair-set-1" onclick="setPairSet(1)">Խումբ Բ</button>
+            </div>
+          </div>
+          <div class="pair-board">
+            <div class="pair-col" id="pair-left"></div>
+            <div class="pair-col" id="pair-right"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: NAMING ==================== -->
+      <section class="exercise-panel" id="panel-sec2" hidden aria-labelledby="h-sec2">
+        <div class="section-header">
+          <div class="section-header-text">
+            <h2 id="h-sec2">2. Անվանիր օքսիդները</h2>
+            <p class="muted" style="margin:0;">Կիրառիր միջազգային (IUPAC) կանոնները։ Եթե տարրն ունի փոփոխական օքսիդացման աստիճան, փակագծում նշիր այն հռոմեական թվով։</p>
+          </div>
+          <div class="section-controls">
+            <div class="segmented" role="tablist" aria-label="Պատասխանելու եղանակ">
+              <button type="button" class="seg-btn active" id="s2-mode-choice" onclick="setSec2Mode('choice')">Ընտրել տարբերակ</button>
+              <button type="button" class="seg-btn" id="s2-mode-type" onclick="setSec2Mode('type')">Գրել ձեռքով</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetSection2()">Թարմացնել բաժինը</button>
+          </div>
+        </div>
+
+        <div class="feedback-banner info" id="s2-feedback" hidden></div>
+        <div class="naming-grid" id="s2-grid"></div>
+      </section>
+
+      <!-- ==================== SECTION 3: FILL IN THE BLANKS ==================== -->
+      <section class="exercise-panel" id="panel-sec3" hidden aria-labelledby="h-sec3">
+        <div class="section-header">
+          <div class="section-header-text">
+            <h2 id="h-sec3">3. Բացթողումների լրացում</h2>
+            <p class="muted" style="margin:0;">Լրացրու քիմիական ռեակցիաների արգասիքներն ու դասագրքի հիմնական սահմանումները՝ ընտրելով ճիշտ տարբերակը։</p>
+          </div>
+          <div class="section-controls">
+            <div class="segmented" role="tablist" aria-label="Զտիչ">
+              <button type="button" class="seg-btn active" id="s3-filter-all" onclick="setSec3Filter('all')">Բոլորը (12)</button>
+              <button type="button" class="seg-btn" id="s3-filter-rxn" onclick="setSec3Filter('rxn')">Ռեակցիաներ (8)</button>
+              <button type="button" class="seg-btn" id="s3-filter-def" onclick="setSec3Filter('def')">Սահմանումներ (4)</button>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetSection3()">Թարմացնել բաժինը</button>
+          </div>
+        </div>
+
+        <div class="blanks-list" id="s3-list"></div>
+      </section>
+
+      <!-- ==================== SECTION 4: FORMULA BUILDER ==================== -->
+      <section class="exercise-panel" id="panel-sec4" hidden aria-labelledby="h-sec4">
+        <div class="section-header">
+          <div class="section-header-text">
+            <h2 id="h-sec4">4. Կազմիր օքսիդի բանաձև քայլ առ քայլ</h2>
+            <p class="muted" style="margin:0;">Օգտագործիր օքսիդացման աստիճանների և ամենափոքր բազմապատիկի (ԱՓԲ) մեթոդը՝ ճիշտ ինդեքսները գտնելու համար։</p>
+          </div>
+          <div class="section-controls">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetSection4()">Թարմացնել բաժինը</button>
+          </div>
+        </div>
+
+        <div class="builder-layout">
+          <div style="display:grid;gap:var(--space-sm);">
+            <span class="field-label">Ընտրիր առաջադրանքը (8 օքսիդ)</span>
+            <div class="challenge-list" id="s4-challenges"></div>
+          </div>
+
+          <div class="builder-workbench" id="s4-workbench">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-sm);">
+              <div>
+                <span class="kicker" id="s4-chal-tag">Առաջադրանք 1 / 8</span>
+                <h3 id="s4-chal-title" style="margin-top:var(--space-xs);">Կազմիր նատրիումի օքսիդի բանաձևը</h3>
+              </div>
+              <span class="balance-pill tabular" id="s4-balance-pill">Լիցքերի գումարը՝ 0</span>
+            </div>
+
+            <!-- Live formula preview -->
+            <div class="formula-stage">
+              <div class="formula-display" id="s4-preview" aria-live="polite"></div>
+              <div class="muted" style="font-size:0.88rem;max-width:26ch;" id="s4-formula-note">
+                Հավասարակշռիր դրական և բացասական լիցքերը։
+              </div>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="step-box">
+              <div class="step-head">
+                <span class="step-badge">1</span>
+                <span>Որոշիր թթվածնի օքսիդացման աստիճանը (ՕԱ) օքսիդներում</span>
+              </div>
+              <p class="muted" style="margin:0;font-size:0.88rem;">Տրված տարրի ՕԱ-ն է <strong id="s4-given-oa">+1</strong>։ Իսկ ի՞նչ ՕԱ ունի թթվածինը օքսիդում։</p>
+              <div class="choice-pills" id="s4-ox-choices">
+                <button type="button" class="choice-pill btn-sm" id="ox-btn--1" onclick="setBuilderOx(-1)">–1</button>
+                <button type="button" class="choice-pill btn-sm" id="ox-btn--2" onclick="setBuilderOx(-2)">–2</button>
+                <button type="button" class="choice-pill btn-sm" id="ox-btn-2" onclick="setBuilderOx(2)">+2</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-box">
+              <div class="step-head">
+                <span class="step-badge">2</span>
+                <span>Գտիր ՕԱ-ների բացարձակ արժեքների ամենափոքր բազմապատիկը (ԱՓԲ)</span>
+              </div>
+              <div class="type-row">
+                <div class="field-wrap">
+                  <label class="field-label" for="s4-lcm-input" id="s4-lcm-label">ԱՓԲ (1 և 2)</label>
+                  <input type="number" min="1" max="30" class="pill-input" id="s4-lcm-input" oninput="setBuilderLcm(this.value)" placeholder="Մուտքագրիր ԱՓԲ-ն">
+                </div>
+                <div class="choice-pills" id="s4-lcm-presets"></div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-box">
+              <div class="step-head">
+                <span class="step-badge">3</span>
+                <span>Բաժանիր ԱՓԲ-ն ՕԱ-ների վրա և ստացիր ինդեքսները</span>
+              </div>
+              <div class="stepper-pair">
+                <div class="stepper-group">
+                  <span class="field-label" id="s4-sub1-label">Տարրի ինդեքս (x)</span>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-circle" onclick="adjustSub(1, -1)" aria-label="Նվազեցնել առաջին ինդեքսը">−</button>
+                    <span class="step-val" id="s4-sub1-val">1</span>
+                    <button type="button" class="step-circle" onclick="adjustSub(1, 1)" aria-label="Ավելացնել առաջին ինդեքսը">+</button>
+                  </div>
+                </div>
+                <div class="stepper-group">
+                  <span class="field-label">Թթվածնի ինդեքս (y)</span>
+                  <div class="stepper-controls">
+                    <button type="button" class="step-circle" onclick="adjustSub(2, -1)" aria-label="Նվազեցնել թթվածնի ինդեքսը">−</button>
+                    <span class="step-val" id="s4-sub2-val">1</span>
+                    <button type="button" class="step-circle" onclick="adjustSub(2, 1)" aria-label="Ավելացնել թթվածնի ինդեքսը">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feedback-banner" id="s4-feedback" hidden></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);justify-content:space-between;align-items:center;">
+              <button type="button" class="btn btn-primary" onclick="checkBuilder()">Ստուգել բանաձևը</button>
+              <button type="button" class="btn btn-outline" id="s4-next-btn" onclick="nextBuilderChallenge()">Հաջորդ օքսիդը →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="source-footer">
+      Աղբյուրը՝ «Քիմիա 8» դասագիրք (§ 2.2 Օքսիդացման աստիճան, § 3.1 Օքսիդներ, § 3.2 Թթվային օքսիդներ)։
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== DATA DEFINITIONS (Backticks for all strings) ====================
+    var SORT_ITEMS = [
+      { id: `na2o`, formula: `Na₂O`, type: `basic`, why: `Նատրիումը մետաղ է․ Na₂O-ին համապատասխանում է NaOH հիմքը։` },
+      { id: `co2`, formula: `CO₂`, type: `acidic`, why: `Ածխածինը ոչմետաղ է․ CO₂-ին համապատասխանում է H₂CO₃ թթուն։` },
+      { id: `cao`, formula: `CaO`, type: `basic`, why: `Կալցիումը մետաղ է․ CaO + H₂O = Ca(OH)₂ (հիմք)։` },
+      { id: `so3`, formula: `SO₃`, type: `acidic`, why: `Ծծումբը ոչմետաղ է․ SO₃ + H₂O = H₂SO₄ (ծծմբական թթու)։` },
+      { id: `mgo`, formula: `MgO`, type: `basic`, why: `Մագնեզիումը մետաղ է․ MgO-ն փոխազդում է թթուների հետ՝ առաջացնելով աղ և ջուր։` },
+      { id: `p2o5`, formula: `P₂O₅`, type: `acidic`, why: `Ֆոսֆորը ոչմետաղ է․ P₂O₅-ին համապատասխանում է H₃PO₄ թթուն։` },
+      { id: `feo`, formula: `FeO`, type: `basic`, why: `Երկաթը մետաղ է․ FeO-ին համապատասխանում է Fe(OH)₂ հիմքը։` },
+      { id: `so2`, formula: `SO₂`, type: `acidic`, why: `SO₂ + H₂O = H₂SO₃․ ծծմբային թթվին համապատասխանող թթվային օքսիդ է։` },
+      { id: `cuo`, formula: `CuO`, type: `basic`, why: `Պղինձը մետաղ է․ CuO-ին համապատասխանում է Cu(OH)₂ հիմքը։` },
+      { id: `cl2o7`, formula: `Cl₂O₇`, type: `acidic`, why: `Քլորը ոչմետաղ է․ Cl₂O₇ + H₂O = 2HClO₄ (թթու)։` },
+      { id: `li2o`, formula: `Li₂O`, type: `basic`, why: `Լիթիումը մետաղ է․ Li₂O-ին համապատասխանում է LiOH հիմքը։` },
+      { id: `n2o5`, formula: `N₂O₅`, type: `acidic`, why: `Ազոտը ոչմետաղ է․ N₂O₅-ին համապատասխանում է HNO₃ (ազոտական թթու)։` }
+    ];
+
+    var PAIR_SETS = [
+      [
+        { id: `p1`, formula: `FeO`, name: `երկաթի(II) օքսիդ` },
+        { id: `p2`, formula: `Fe₂O₃`, name: `երկաթի(III) օքսիդ` },
+        { id: `p3`, formula: `SO₂`, name: `ծծմբի(IV) օքսիդ` },
+        { id: `p4`, formula: `SO₃`, name: `ծծմբի(VI) օքսիդ` },
+        { id: `p5`, formula: `P₂O₅`, name: `ֆոսֆորի(V) օքսիդ` },
+        { id: `p6`, formula: `CuO`, name: `պղնձի(II) օքսիդ` }
+      ],
+      [
+        { id: `p7`, formula: `Na₂O`, name: `նատրիումի օքսիդ` },
+        { id: `p8`, formula: `CO₂`, name: `ածխածնի(IV) օքսիդ` },
+        { id: `p9`, formula: `Cl₂O₇`, name: `քլորի(VII) օքսիդ` },
+        { id: `p10`, formula: `Mn₂O₇`, name: `մանգանի(VII) օքսիդ` },
+        { id: `p11`, formula: `Ag₂O`, name: `արծաթի օքսիդ` },
+        { id: `p12`, formula: `SiO₂`, name: `սիլիցիումի(IV) օքսիդ` }
+      ]
+    ];
+
+    var NAMING_QUESTIONS = [
+      {
+        id: `n1`,
+        formula: `MgO`,
+        answer: `մագնեզիումի օքսիդ`,
+        choices: [`մագնեզիումի օքսիդ`, `մագնեզիումի(IV) օքսիդ`, `մանգանի(II) օքսիդ`, `մագնեզիումի(I) օքսիդ`],
+        hint: `Մագնեզիումն ունի հաստատուն +2 ՕԱ, ուստի փակագծում թիվ չի գրվում։`
+      },
+      {
+        id: `n2`,
+        formula: `Fe₂O₃`,
+        answer: `երկաթի(III) օքսիդ`,
+        choices: [`երկաթի(II) օքսիդ`, `երկաթի(III) օքսիդ`, `երկաթի օքսիդ`, `երկաթի(VI) օքսիդ`],
+        hint: `3 թթվածինը տալիս է 3 × (–2) = –6։ 2 Fe-ը պետք է տա +6, այսինքն՝ մեկ Fe-ի ՕԱ-ն +3 է (III)։`
+      },
+      {
+        id: `n3`,
+        formula: `CO₂`,
+        answer: `ածխածնի(IV) օքսիդ`,
+        choices: [`ածխածնի(II) օքսիդ`, `ածխածնի(IV) օքսիդ`, `ածխածնի օքսիդ`, `ածխածնի(VI) օքսիդ`],
+        hint: `2 թթվածինը տալիս է –4, հետևաբար ածխածնի ՕԱ-ն +4 է (IV)։`
+      },
+      {
+        id: `n4`,
+        formula: `K₂O`,
+        answer: `կալիումի օքսիդ`,
+        choices: [`կալիումի օքսիդ`, `կալիումի(II) օքսիդ`, `կալցիումի օքսիդ`, `կալիումի(I) օքսիդ`],
+        hint: `Կալիումն ունի հաստատուն +1 ՕԱ, փակագծում թիվ նշել պետք չէ։`
+      },
+      {
+        id: `n5`,
+        formula: `SO₃`,
+        answer: `ծծմբի(VI) օքսիդ`,
+        choices: [`ծծմբի(III) օքսիդ`, `ծծմբի(IV) օքսիդ`, `ծծմբի(VI) օքսիդ`, `ծծմբի օքսիդ`],
+        hint: `3 թթվածինը տալիս է 3 × (–2) = –6, ուստի ծծմբի ՕԱ-ն +6 է (VI)։`
+      },
+      {
+        id: `n6`,
+        formula: `CuO`,
+        answer: `պղնձի(II) օքսիդ`,
+        choices: [`պղնձի(I) օքսիդ`, `պղնձի(II) օքսիդ`, `պղնձի օքսիդ`, `պղնձի(IV) օքսիդ`],
+        hint: `Պղինձը կարող է ունենալ +1 կամ +2 ՕԱ։ Քանի որ O-ն –2 է, Cu-ն այստեղ +2 է (II)։`
+      },
+      {
+        id: `n7`,
+        formula: `P₂O₅`,
+        answer: `ֆոսֆորի(V) օքսիդ`,
+        choices: [`ֆոսֆորի(II) օքսիդ`, `ֆոսֆորի(III) օքսիդ`, `ֆոսֆորի(V) օքսիդ`, `ֆոսֆորի օքսիդ`],
+        hint: `5 թթվածինը՝ –10, ուրեմն 2 ֆոսֆորը՝ +10 → մեկ P-ի ՕԱ-ն +5 է (V)։`
+      },
+      {
+        id: `n8`,
+        formula: `Al₂O₃`,
+        answer: `ալյումինի օքսիդ`,
+        choices: [`ալյումինի օքսիդ`, `ալյումինի(III) օքսիդ`, `ալյումինի(II) օքսիդ`, `արծաթի օքսիդ`],
+        hint: `Ալյումինը հաստատուն +3 ՕԱ ունեցող տարր է, անվանվում է պարզապես «ալյումինի օքսիդ»։`
+      },
+      {
+        id: `n9`,
+        formula: `Cl₂O₇`,
+        answer: `քլորի(VII) օքսիդ`,
+        choices: [`քլորի(II) օքսիդ`, `քլորի(V) օքսիդ`, `քլորի(VII) օքսիդ`, `քլորի օքսիդ`],
+        hint: `7 թթվածինը տալիս է –14։ 2 քլորը՝ +14 → մեկ Cl-ի ՕԱ-ն +7 է (VII)։`
+      },
+      {
+        id: `n10`,
+        formula: `CO`,
+        answer: `ածխածնի(II) օքսիդ`,
+        choices: [`ածխածնի(II) օքսիդ`, `ածխածնի(IV) օքսիդ`, `ածխածնի(I) օքսիդ`, `ածխածնի օքսիդ`],
+        hint: `Մեկ թթվածինը՝ –2, ուրեմն ածխածնի ՕԱ-ն այստեղ +2 է (II)։ Սա անտարբեր օքսիդ է։`
+      }
+    ];
+
+    var BLANKS_ITEMS = [
+      {
+        id: `b1`,
+        cat: `rxn`,
+        before: `4Li + O₂ = `,
+        after: ``,
+        answer: `2Li₂O`,
+        choices: [`2Li₂O`, `Li₂O`, `LiO₂`, `4LiO`],
+        why: `Լիթիումն ունի +1 ՕԱ, թթվածինը՝ –2, ուստի առաջանում է Li₂O (գործակիցը՝ 2)։`
+      },
+      {
+        id: `b2`,
+        cat: `rxn`,
+        before: `2Mg + O₂ = `,
+        after: ``,
+        answer: `2MgO`,
+        choices: [`2MgO`, `Mg₂O`, `MgO₂`, `2MgO₂`],
+        why: `Մագնեզիումի ՕԱ-ն +2 է, թթվածնինը՝ –2, բանաձևը՝ MgO, գործակիցը՝ 2։`
+      },
+      {
+        id: `b3`,
+        cat: `rxn`,
+        before: `4Na + O₂ = `,
+        after: ``,
+        answer: `2Na₂O`,
+        choices: [`2Na₂O`, `NaO`, `2NaO₂`, `Na₂O₂`],
+        why: `Նատրիումը թթվածնում առաջացնում է հիմնային օքսիդ՝ Na₂O։`
+      },
+      {
+        id: `b4`,
+        cat: `rxn`,
+        before: `S + O₂ = `,
+        after: ``,
+        answer: `SO₂`,
+        choices: [`SO₂`, `SO₃`, `S₂O`, `H₂SO₃`],
+        why: `Ծծմբի այրումից գոյանում է ծծմբի(IV) օքսիդ՝ SO₂։`
+      },
+      {
+        id: `b5`,
+        cat: `rxn`,
+        before: `K₂O + H₂O = `,
+        after: ``,
+        answer: `2KOH`,
+        choices: [`2KOH`, `K(OH)₂`, `KH + O₂`, `K₂(OH)₂`],
+        why: `Ակտիվ մետաղների օքսիդները ջրի հետ առաջացնում են ալկալի՝ 2KOH։`
+      },
+      {
+        id: `b6`,
+        cat: `rxn`,
+        before: `MgO + 2HCl = `,
+        after: ` + H₂O`,
+        answer: `MgCl₂`,
+        choices: [`MgCl₂`, `MgCl`, `Mg₂Cl`, `H₂Mg`],
+        why: `Հիմնային օքսիդը թթվի հետ առաջացնում է աղ (MgCl₂) և ջուր։`
+      },
+      {
+        id: `b7`,
+        cat: `rxn`,
+        before: `SO₂ + H₂O = `,
+        after: ``,
+        answer: `H₂SO₃`,
+        choices: [`H₂SO₃`, `H₂SO₄`, `H₂S`, `SO₃`],
+        why: `SO₂-ը ծծմբային թթվի թթվային օքսիդն է (երկուսում էլ S-ի ՕԱ-ն +4 է)։`
+      },
+      {
+        id: `b8`,
+        cat: `rxn`,
+        before: `CO₂ + Ca(OH)₂ = `,
+        after: ` + H₂O`,
+        answer: `CaCO₃`,
+        choices: [`CaCO₃`, `CaC₂`, `Ca(CO₃)₂`, `H₂CO₃`],
+        why: `Թթվային օքսիդը ալկալու հետ առաջացնում է աղ (CaCO₃) և ջուր։`
+      },
+      {
+        id: `b9`,
+        cat: `def`,
+        before: `Թթվածին պարունակող երկտարր միացությունները, որոնցում թթվածինը ցուցաբերում է `,
+        after: ` օքսիդացման աստիճան, կոչվում են օքսիդներ։`,
+        answer: `–2`,
+        choices: [`–2`, `+2`, `–1`, `0`],
+        why: `Օքսիդներում թթվածնի օքսիդացման աստիճանը միշտ –2 է։`
+      },
+      {
+        id: `b10`,
+        cat: `def`,
+        before: `Այն օքսիդները, որոնց համապատասխանում են `,
+        after: `, կոչվում են հիմնային օքսիդներ։`,
+        answer: `հիմքեր`,
+        choices: [`հիմքեր`, `թթուներ`, `աղեր`, `ոչմետաղներ`],
+        why: `Հիմնային օքսիդները գոյանում են մետաղներից, և դրանց համապատասխանում են հիմքեր։`
+      },
+      {
+        id: `b11`,
+        cat: `def`,
+        before: `Այն օքսիդները, որոնց համապատասխանում են `,
+        after: `, կոչվում են թթվային օքսիդներ։`,
+        answer: `թթուներ`,
+        choices: [`թթուներ`, `հիմքեր`, `մետաղներ`, `ալկալիներ`],
+        why: `Թթվային օքսիդներին համապատասխանում են թթուներ (օր.՝ SO₃ → H₂SO₄)։`
+      },
+      {
+        id: `b12`,
+        cat: `def`,
+        before: `Հայտնի են նաև `,
+        after: ` օքսիդներ (օր.՝ N₂O, NO, CO), որոնց չեն համապատասխանում ոչ հիմքեր, ոչ թթուներ։`,
+        answer: `անտարբեր`,
+        choices: [`անտարբեր`, `հիմնային`, `թթվային`, `լուծելի`],
+        why: `N₂O-ն, NO-ն և CO-ն անտարբեր օքսիդներ են։`
+      }
+    ];
+
+    var BUILDER_CHALLENGES = [
+      { id: `c1`, elem: `Na`, oa: 1, name: `նատրիումի օքսիդ`, lcm: 2, sub1: 2, sub2: 1 },
+      { id: `c2`, elem: `Ca`, oa: 2, name: `կալցիումի օքսիդ`, lcm: 2, sub1: 1, sub2: 1 },
+      { id: `c3`, elem: `Al`, oa: 3, name: `ալյումինի օքսիդ`, lcm: 6, sub1: 2, sub2: 3 },
+      { id: `c4`, elem: `C`, oa: 4, name: `ածխածնի(IV) օքսիդ`, lcm: 4, sub1: 1, sub2: 2 },
+      { id: `c5`, elem: `P`, oa: 5, name: `ֆոսֆորի(V) օքսիդ`, lcm: 10, sub1: 2, sub2: 5 },
+      { id: `c6`, elem: `S`, oa: 6, name: `ծծմբի(VI) օքսիդ`, lcm: 6, sub1: 1, sub2: 3 },
+      { id: `c7`, elem: `Cl`, oa: 7, name: `քլորի(VII) օքսիդ`, lcm: 14, sub1: 2, sub2: 7 },
+      { id: `c8`, elem: `Fe`, oa: 3, name: `երկաթի(III) օքսիդ`, lcm: 6, sub1: 2, sub2: 3 }
+    ];
+
+    // ==================== STATE ====================
+    var state = {
+      activeSection: `sec1`,
+      sec1Mode: `sort`,
+      pairSetIdx: 0,
+      sortPlaced: {},     // id -> 'basic' | 'acidic'
+      pairSolved: {},     // id -> true
+      sec2Mode: `choice`,
+      sec2Solved: {},     // id -> true
+      sec2Wrong: {},      // id -> array of wrong choice indices
+      sec3Filter: `all`,
+      sec3Solved: {},     // id -> true
+      sec3Wrong: {},      // id -> array of wrong choice indices
+      sec4Index: 0,
+      sec4Solved: {},     // id -> true
+      streak: 0,
+      bestStreak: 0
+    };
+
+    var selectedSortChipId = null;
+    var selectedPairLeftId = null;
+    var pairRightOrder = [];
+    var builderInput = { ox: null, lcm: ``, sub1: 1, sub2: 1 };
+
+    // ==================== SHIM STATE PERSISTENCE ====================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(state);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeSection) state.activeSection = saved.activeSection;
+            if (saved.sec1Mode) state.sec1Mode = saved.sec1Mode;
+            if (typeof saved.pairSetIdx === `number`) state.pairSetIdx = saved.pairSetIdx;
+            if (saved.sortPlaced) state.sortPlaced = saved.sortPlaced;
+            if (saved.pairSolved) state.pairSolved = saved.pairSolved;
+            if (saved.sec2Mode) state.sec2Mode = saved.sec2Mode;
+            if (saved.sec2Solved) state.sec2Solved = saved.sec2Solved;
+            if (saved.sec2Wrong) state.sec2Wrong = saved.sec2Wrong;
+            if (saved.sec3Filter) state.sec3Filter = saved.sec3Filter;
+            if (saved.sec3Solved) state.sec3Solved = saved.sec3Solved;
+            if (saved.sec3Wrong) state.sec3Wrong = saved.sec3Wrong;
+            if (typeof saved.sec4Index === `number`) state.sec4Index = saved.sec4Index;
+            if (saved.sec4Solved) state.sec4Solved = saved.sec4Solved;
+            if (typeof saved.streak === `number`) state.streak = saved.streak;
+            if (typeof saved.bestStreak === `number`) state.bestStreak = saved.bestStreak;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    // ==================== SCORE & STREAK ====================
+    function recordAnswer(isCorrect) {
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      updateScoreboard();
+      saveAppState();
+    }
+
+    function countSec1Score() {
+      var sortCount = Object.keys(state.sortPlaced).length;
+      var pairCount = Object.keys(state.pairSolved).length;
+      return sortCount + pairCount;
+    }
+
+    function updateScoreboard() {
+      var s1 = countSec1Score();
+      var s2 = Object.keys(state.sec2Solved).length;
+      var s3 = Object.keys(state.sec3Solved).length;
+      var s4 = Object.keys(state.sec4Solved).length;
+
+      var total = s1 + s2 + s3 + s4;
+      var max = 24 + 10 + 12 + 8; // 54
+      var pct = Math.round((total / max) * 100);
+
+      var b1 = document.getElementById(`badge-sec1`);
+      var b2 = document.getElementById(`badge-sec2`);
+      var b3 = document.getElementById(`badge-sec3`);
+      var b4 = document.getElementById(`badge-sec4`);
+      if (b1) b1.textContent = s1 + `/24`;
+      if (b2) b2.textContent = s2 + `/10`;
+      if (b3) b3.textContent = s3 + `/12`;
+      if (b4) b4.textContent = s4 + `/8`;
+
+      var tScore = document.getElementById(`total-score`);
+      var tMax = document.getElementById(`total-max`);
+      var tPct = document.getElementById(`total-percent`);
+      var tFill = document.getElementById(`total-progress-fill`);
+      var sVal = document.getElementById(`streak-val`);
+      var bVal = document.getElementById(`best-streak`);
+      var cap = document.getElementById(`score-caption`);
+
+      if (tScore) tScore.textContent = String(total);
+      if (tMax) tMax.textContent = String(max);
+      if (tPct) tPct.textContent = pct + `%`;
+      if (tFill) tFill.style.width = pct + `%`;
+      if (sVal) sVal.textContent = String(state.streak);
+      if (bVal) bVal.textContent = String(state.bestStreak);
+
+      if (cap) {
+        if (total === 0) cap.textContent = `Սկսիր ցանկացած վարժությունից`;
+        else if (total === max) cap.textContent = `Գերազանց է․ բոլոր առաջադրանքները կատարված են`;
+        else if (pct >= 60) cap.textContent = `Շատ լավ արդյունք է, շարունակիր`;
+        else cap.textContent = `Կատարված է ` + total + ` առաջադրանք`;
+      }
+    }
+
+    // ==================== NAVIGATION & HEADER ACTIONS ====================
+    function toggleCheatSheet() {
+      var el = document.getElementById(`cheat-sheet`);
+      var btn = document.getElementById(`btn-toggle-cheat`);
+      if (!el || !btn) return;
+      var willShow = el.hasAttribute(`hidden`);
+      if (willShow) {
+        el.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        el.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Հաստատել վերագործարկումը`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Սկսել նորից`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Սկսել նորից`;
+
+      state.sortPlaced = {};
+      state.pairSolved = {};
+      state.sec2Solved = {};
+      state.sec2Wrong = {};
+      state.sec3Solved = {};
+      state.sec3Wrong = {};
+      state.sec4Solved = {};
+      state.sec4Index = 0;
+      state.streak = 0;
+      selectedSortChipId = null;
+      selectedPairLeftId = null;
+      resetBuilderInputs();
+      renderAll();
+      saveAppState();
+    }
+
+    function switchSection(secId) {
+      state.activeSection = secId;
+      var secs = [`sec1`, `sec2`, `sec3`, `sec4`];
+      for (var i = 0; i < secs.length; i++) {
+        var id = secs[i];
+        var tab = document.getElementById(`tab-` + id);
+        var panel = document.getElementById(`panel-` + id);
+        if (tab) {
+          if (id === secId) tab.classList.add(`active`);
+          else tab.classList.remove(`active`);
+        }
+        if (panel) {
+          if (id === secId) panel.removeAttribute(`hidden`);
+          else panel.setAttribute(`hidden`, ``);
+        }
+      }
+      saveAppState();
+    }
+
+    // ==================== SECTION 1: MATCH PAIRS & CLASSIFICATION ====================
+    function setSec1Mode(mode) {
+      state.sec1Mode = mode;
+      var btnSort = document.getElementById(`s1-mode-sort`);
+      var btnPair = document.getElementById(`s1-mode-pair`);
+      var viewSort = document.getElementById(`s1-sort-view`);
+      var viewPair = document.getElementById(`s1-pair-view`);
+      if (btnSort && btnPair && viewSort && viewPair) {
+        if (mode === `sort`) {
+          btnSort.classList.add(`active`);
+          btnPair.classList.remove(`active`);
+          viewSort.style.display = `grid`;
+          viewPair.setAttribute(`hidden`, ``);
+          viewPair.style.display = `none`;
+        } else {
+          btnPair.classList.add(`active`);
+          btnSort.classList.remove(`active`);
+          viewSort.style.display = `none`;
+          viewPair.removeAttribute(`hidden`);
+          viewPair.style.display = `grid`;
+        }
+      }
+      setS1Feedback(`info`, mode === `sort`
+        ? `Սեղմիր օքսիդի քարտի վրա, ապա՝ համապատասխան խմբի վրա (Հիմնային կամ Թթվային)։`
+        : `Ընտրիր ձախից քիմիական բանաձևը, ապա աջից՝ նրա ճիշտ անվանումը։`);
+      saveAppState();
+    }
+
+    function setS1Feedback(type, msg) {
+      var fb = document.getElementById(`s1-feedback`);
+      if (!fb) return;
+      fb.className = `feedback-banner ` + type;
+      fb.textContent = msg;
+      fb.removeAttribute(`hidden`);
+    }
+
+    function selectSortChip(id) {
+      if (state.sortPlaced[id]) return;
+      selectedSortChipId = (selectedSortChipId === id) ? null : id;
+      renderSec1Sort();
+    }
+
+    function placeInBucket(bucketType) {
+      if (!selectedSortChipId) {
+        setS1Feedback(`info`, `Նախ վերևից ընտրիր որևէ օքսիդի քարտ, ապա սեղմիր խմբի վրա։`);
+        return;
+      }
+      var item = null;
+      for (var i = 0; i < SORT_ITEMS.length; i++) {
+        if (SORT_ITEMS[i].id === selectedSortChipId) { item = SORT_ITEMS[i]; break; }
+      }
+      if (!item) return;
+
+      if (item.type === bucketType) {
+        state.sortPlaced[item.id] = bucketType;
+        selectedSortChipId = null;
+        setS1Feedback(`ok`, `Ճիշտ է․ ` + item.formula + ` — ` + item.why);
+        recordAnswer(true);
+      } else {
+        setS1Feedback(`err`, `Սխալ է․ ` + item.formula + ` օքսիդը այս խմբին չի պատկանում։ ` + item.why);
+        recordAnswer(false);
+      }
+      renderSec1Sort();
+    }
+
+    function renderSec1Sort() {
+      var pool = document.getElementById(`s1-pool`);
+      var itemsBasic = document.getElementById(`items-basic`);
+      var itemsAcidic = document.getElementById(`items-acidic`);
+      var countBasic = document.getElementById(`count-basic`);
+      var countAcidic = document.getElementById(`count-acidic`);
+      var bucketBasic = document.getElementById(`bucket-basic`);
+      var bucketAcidic = document.getElementById(`bucket-acidic`);
+      if (!pool || !itemsBasic || !itemsAcidic) return;
+
+      pool.innerHTML = ``;
+      itemsBasic.innerHTML = ``;
+      itemsAcidic.innerHTML = ``;
+      var cBasic = 0;
+      var cAcidic = 0;
+      var remaining = 0;
+
+      for (var i = 0; i < SORT_ITEMS.length; i++) {
+        var it = SORT_ITEMS[i];
+        var placed = state.sortPlaced[it.id];
+        var btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.textContent = it.formula;
+
+        if (placed === `basic`) {
+          cBasic += 1;
+          btn.className = `oxide-chip placed-ok`;
+          btn.disabled = true;
+          itemsBasic.appendChild(btn);
+        } else if (placed === `acidic`) {
+          cAcidic += 1;
+          btn.className = `oxide-chip placed-ok`;
+          btn.disabled = true;
+          itemsAcidic.appendChild(btn);
+        } else {
+          remaining += 1;
+          btn.className = `oxide-chip` + (selectedSortChipId === it.id ? ` selected` : ``);
+          (function(chipId) {
+            btn.onclick = function() { selectSortChip(chipId); };
+          })(it.id);
+          pool.appendChild(btn);
+        }
+      }
+
+      if (remaining === 0) {
+        var doneMsg = document.createElement(`span`);
+        doneMsg.className = `muted`;
+        doneMsg.textContent = `Բոլոր 12 օքսիդները ճիշտ դասակարգված են։`;
+        pool.appendChild(doneMsg);
+      }
+
+      if (countBasic) countBasic.textContent = String(cBasic);
+      if (countAcidic) countAcidic.textContent = String(cAcidic);
+
+      if (bucketBasic && bucketAcidic) {
+        if (selectedSortChipId) {
+          bucketBasic.classList.add(`ready-target`);
+          bucketAcidic.classList.add(`ready-target`);
+        } else {
+          bucketBasic.classList.remove(`ready-target`);
+          bucketAcidic.classList.remove(`ready-target`);
+        }
+      }
+    }
+
+    function initPairRightOrder() {
+      var list = (PAIR_SETS[state.pairSetIdx] || PAIR_SETS[0]).slice();
+      // Deterministic Fisher-Yates shuffle based on set index so it doesn't jump around
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = (i * 3 + state.pairSetIdx + 1) % (i + 1);
+        var tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      pairRightOrder = list;
+    }
+
+    function setPairSet(idx) {
+      state.pairSetIdx = idx;
+      selectedPairLeftId = null;
+      var b0 = document.getElementById(`pair-set-0`);
+      var b1 = document.getElementById(`pair-set-1`);
+      if (b0 && b1) {
+        if (idx === 0) { b0.classList.add(`active`); b1.classList.remove(`active`); }
+        else { b1.classList.add(`active`); b0.classList.remove(`active`); }
+      }
+      initPairRightOrder();
+      renderSec1Pairs();
+      updateScoreboard();
+      saveAppState();
+    }
+
+    function selectPairLeft(id) {
+      if (state.pairSolved[id]) return;
+      selectedPairLeftId = (selectedPairLeftId === id) ? null : id;
+      renderSec1Pairs();
+    }
+
+    function selectPairRight(id) {
+      if (state.pairSolved[id]) return;
+      if (!selectedPairLeftId) {
+        setS1Feedback(`info`, `Նախ ձախ սյունակից ընտրիր օքսիդի բանաձևը։`);
+        return;
+      }
+      if (selectedPairLeftId === id) {
+        state.pairSolved[id] = true;
+        selectedPairLeftId = null;
+        var matchedItem = null;
+        var setList = PAIR_SETS[state.pairSetIdx] || PAIR_SETS[0];
+        for (var i = 0; i < setList.length; i++) {
+          if (setList[i].id === id) { matchedItem = setList[i]; break; }
+        }
+        setS1Feedback(`ok`, `Գերազանց է․ ` + (matchedItem ? matchedItem.formula + ` — ` + matchedItem.name : `ճիշտ զույգ`) + `։`);
+        recordAnswer(true);
+        renderSec1Pairs();
+      } else {
+        setS1Feedback(`err`, `Զույգը չի համընկնում․ ուշադրություն դարձրու տարրի անվանը և փակագծում նշված օքսիդացման աստիճանին։`);
+        recordAnswer(false);
+        var rBtn = document.getElementById(`pair-r-` + id);
+        if (rBtn) {
+          rBtn.classList.add(`wrong-flash`);
+          setTimeout(function() { rBtn.classList.remove(`wrong-flash`); }, 500);
+        }
+      }
+    }
+
+    function renderSec1Pairs() {
+      var leftCol = document.getElementById(`pair-left`);
+      var rightCol = document.getElementById(`pair-right`);
+      if (!leftCol || !rightCol) return;
+      leftCol.innerHTML = ``;
+      rightCol.innerHTML = ``;
+
+      var setList = PAIR_SETS[state.pairSetIdx] || PAIR_SETS[0];
+      if (!pairRightOrder || pairRightOrder.length !== setList.length) {
+        initPairRightOrder();
+      }
+
+      for (var i = 0; i < setList.length; i++) {
+        var it = setList[i];
+        var lBtn = document.createElement(`button`);
+        lBtn.type = `button`;
+        lBtn.className = `pair-btn` + (state.pairSolved[it.id] ? ` matched` : (selectedPairLeftId === it.id ? ` selected` : ``));
+        lBtn.disabled = !!state.pairSolved[it.id];
+        lBtn.innerHTML = `<span style="font-size:1.1rem;font-weight:900;">` + it.formula + `</span>` + (state.pairSolved[it.id] ? `<span>✓</span>` : ``);
+        (function(pid) {
+          lBtn.onclick = function() { selectPairLeft(pid); };
+        })(it.id);
+        leftCol.appendChild(lBtn);
+      }
+
+      for (var j = 0; j < pairRightOrder.length; j++) {
+        var rit = pairRightOrder[j];
+        var rBtn = document.createElement(`button`);
+        rBtn.type = `button`;
+        rBtn.id = `pair-r-` + rit.id;
+        rBtn.className = `pair-btn` + (state.pairSolved[rit.id] ? ` matched` : ``);
+        rBtn.disabled = !!state.pairSolved[rit.id];
+        rBtn.innerHTML = `<span>` + rit.name + `</span>` + (state.pairSolved[rit.id] ? `<span>✓</span>` : ``);
+        (function(pid) {
+          rBtn.onclick = function() { selectPairRight(pid); };
+        })(rit.id);
+        rightCol.appendChild(rBtn);
+      }
+    }
+
+    function resetSection1() {
+      if (state.sec1Mode === `sort`) {
+        state.sortPlaced = {};
+        selectedSortChipId = null;
+        renderSec1Sort();
+        setS1Feedback(`info`, `Դասակարգումը թարմացվեց․ կարող ես նորից տեղաբաշխել բոլոր 12 օքսիդները։`);
+      } else {
+        var setList = PAIR_SETS[state.pairSetIdx] || PAIR_SETS[0];
+        for (var i = 0; i < setList.length; i++) {
+          delete state.pairSolved[setList[i].id];
+        }
+        selectedPairLeftId = null;
+        initPairRightOrder();
+        renderSec1Pairs();
+        setS1Feedback(`info`, `Զույգերը թարմացվեցին․ համապատասխանեցրու բանաձևերն ու անունները։`);
+      }
+      updateScoreboard();
+      saveAppState();
+    }
+
+    // ==================== SECTION 2: NAMING ====================
+    function setSec2Mode(mode) {
+      state.sec2Mode = mode;
+      var bChoice = document.getElementById(`s2-mode-choice`);
+      var bType = document.getElementById(`s2-mode-type`);
+      if (bChoice && bType) {
+        if (mode === `choice`) { bChoice.classList.add(`active`); bType.classList.remove(`active`); }
+        else { bType.classList.add(`active`); bChoice.classList.remove(`active`); }
+      }
+      renderSec2();
+      saveAppState();
+    }
+
+    function toggleSec2Hint(qId) {
+      var h = document.getElementById(`hint-` + qId);
+      if (!h) return;
+      if (h.hasAttribute(`hidden`)) h.removeAttribute(`hidden`);
+      else h.setAttribute(`hidden`, ``);
+    }
+
+    function answerSec2Choice(qId, optIdx) {
+      if (state.sec2Solved[qId]) return;
+      var q = null;
+      for (var i = 0; i < NAMING_QUESTIONS.length; i++) {
+        if (NAMING_QUESTIONS[i].id === qId) { q = NAMING_QUESTIONS[i]; break; }
+      }
+      if (!q) return;
+
+      var chosen = q.choices[optIdx];
+      var fb = document.getElementById(`s2-feedback`);
+      if (chosen === q.answer) {
+        state.sec2Solved[qId] = true;
+        if (fb) {
+          fb.className = `feedback-banner ok`;
+          fb.textContent = `Ճիշտ է․ ` + q.formula + ` — ` + q.answer + `։`;
+          fb.removeAttribute(`hidden`);
+        }
+        recordAnswer(true);
+      } else {
+        if (!state.sec2Wrong[qId]) state.sec2Wrong[qId] = [];
+        if (state.sec2Wrong[qId].indexOf(optIdx) === -1) state.sec2Wrong[qId].push(optIdx);
+        if (fb) {
+          fb.className = `feedback-banner err`;
+          fb.textContent = `Փորձիր նորից՝ ` + q.formula + ` օքսիդի համար։ Հուշում՝ ` + q.hint;
+          fb.removeAttribute(`hidden`);
+        }
+        recordAnswer(false);
+      }
+      renderSec2();
+    }
+
+    function normalizeArmenianName(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/\s*\(\s*/g, `(`)
+        .replace(/\s*\)\s*/g, `)`);
+    }
+
+    function insertRoman(qId, numeral) {
+      var inp = document.getElementById(`s2-input-` + qId);
+      if (!inp || inp.disabled) return;
+      inp.value = inp.value + `(` + numeral + `)`;
+      inp.focus();
+    }
+
+    function checkSec2Typed(qId) {
+      if (state.sec2Solved[qId]) return;
+      var q = null;
+      for (var i = 0; i < NAMING_QUESTIONS.length; i++) {
+        if (NAMING_QUESTIONS[i].id === qId) { q = NAMING_QUESTIONS[i]; break; }
+      }
+      var inp = document.getElementById(`s2-input-` + qId);
+      var fb = document.getElementById(`s2-feedback`);
+      if (!q || !inp) return;
+
+      var userVal = normalizeArmenianName(inp.value);
+      var expected = normalizeArmenianName(q.answer);
+
+      if (!userVal) {
+        if (fb) {
+          fb.className = `feedback-banner info`;
+          fb.textContent = `Մուտքագրիր ` + q.formula + ` օքսիդի անվանումը դաշտում։`;
+          fb.removeAttribute(`hidden`);
+        }
+        return;
+      }
+
+      if (userVal === expected) {
+        state.sec2Solved[qId] = true;
+        if (fb) {
+          fb.className = `feedback-banner ok`;
+          fb.textContent = `Հիանալի է․ ` + q.formula + ` — ` + q.answer + `։`;
+          fb.removeAttribute(`hidden`);
+        }
+        recordAnswer(true);
+        renderSec2();
+      } else {
+        if (fb) {
+          fb.className = `feedback-banner err`;
+          fb.textContent = `Ստուգիր գրառումը (` + q.formula + `)․ օրինակ՝ «երկաթի(III) օքսիդ» կամ «մագնեզիումի օքսիդ»։ Հուշում՝ ` + q.hint;
+          fb.removeAttribute(`hidden`);
+        }
+        recordAnswer(false);
+      }
+    }
+
+    function renderSec2() {
+      var grid = document.getElementById(`s2-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      for (var i = 0; i < NAMING_QUESTIONS.length; i++) {
+        var q = NAMING_QUESTIONS[i];
+        var isSolved = !!state.sec2Solved[q.id];
+        var card = document.createElement(`article`);
+        card.className = `q-card` + (isSolved ? ` solved` : ``);
+
+        var top = document.createElement(`div`);
+        top.className = `q-top`;
+        top.innerHTML = `<span class="formula-hero">` + q.formula + `</span>` +
+          `<span class="q-tag` + (isSolved ? ` done` : ``) + `">` + (isSolved ? `Անվանված է ✓` : `#` + (i + 1)) + `</span>`;
+        card.appendChild(top);
+
+        if (state.sec2Mode === `choice`) {
+          var opts = document.createElement(`div`);
+          opts.className = `options-col`;
+          var wrongs = state.sec2Wrong[q.id] || [];
+          for (var c = 0; c < q.choices.length; c++) {
+            var cBtn = document.createElement(`button`);
+            cBtn.type = `button`;
+            var isRightOpt = (q.choices[c] === q.answer);
+            var cls = `opt-btn`;
+            if (isSolved && isRightOpt) cls += ` correct`;
+            else if (wrongs.indexOf(c) !== -1) cls += ` wrong`;
+            cBtn.className = cls;
+            cBtn.disabled = isSolved;
+            cBtn.textContent = q.choices[c];
+            (function(qid, idx) {
+              cBtn.onclick = function() { answerSec2Choice(qid, idx); };
+            })(q.id, c);
+            opts.appendChild(cBtn);
+          }
+          card.appendChild(opts);
+        } else {
+          var typeWrap = document.createElement(`div`);
+          typeWrap.style.display = `grid`;
+          typeWrap.style.gap = `var(--space-sm)`;
+
+          var row = document.createElement(`div`);
+          row.className = `type-row`;
+          var fWrap = document.createElement(`div`);
+          fWrap.className = `field-wrap`;
+          var lbl = document.createElement(`label`);
+          lbl.className = `field-label`;
+          lbl.setAttribute(`for`, `s2-input-` + q.id);
+          lbl.textContent = `Օքսիդի անվանումը`;
+          var inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.className = `pill-input`;
+          inp.id = `s2-input-` + q.id;
+          inp.disabled = isSolved;
+          if (isSolved) inp.value = q.answer;
+          inp.placeholder = `օր.՝ երկաթի(III) օքսիդ`;
+          (function(qid) {
+            inp.onkeydown = function(ev) {
+              if (ev.key === `Enter`) checkSec2Typed(qid);
+            };
+          })(q.id);
+          fWrap.appendChild(lbl);
+          fWrap.appendChild(inp);
+
+          var chkBtn = document.createElement(`button`);
+          chkBtn.type = `button`;
+          chkBtn.className = `btn btn-primary btn-sm`;
+          chkBtn.disabled = isSolved;
+          chkBtn.textContent = isSolved ? `Ճիշտ է ✓` : `Ստուգել`;
+          (function(qid) {
+            chkBtn.onclick = function() { checkSec2Typed(qid); };
+          })(q.id);
+
+          row.appendChild(fWrap);
+          row.appendChild(chkBtn);
+          typeWrap.appendChild(row);
+
+          if (!isSolved) {
+            var rBar = document.createElement(`div`);
+            rBar.className = `roman-bar`;
+            var romans = [`I`, `II`, `III`, `IV`, `V`, `VI`, `VII`];
+            for (var r = 0; r < romans.length; r++) {
+              var rBtn = document.createElement(`button`);
+              rBtn.type = `button`;
+              rBtn.className = `roman-chip`;
+              rBtn.textContent = `(` + romans[r] + `)`;
+              (function(qid, num) {
+                rBtn.onclick = function() { insertRoman(qid, num); };
+              })(q.id, romans[r]);
+              rBar.appendChild(rBtn);
+            }
+            typeWrap.appendChild(rBar);
+          }
+
+          card.appendChild(typeWrap);
+        }
+
+        var hintRow = document.createElement(`div`);
+        hintRow.style.display = `grid`;
+        hintRow.style.gap = `var(--space-xs)`;
+        var hBtn = document.createElement(`button`);
+        hBtn.type = `button`;
+        hBtn.className = `btn btn-ghost btn-sm`;
+        hBtn.style.justifySelf = `start`;
+        hBtn.textContent = `Հուշում`;
+        (function(qid) {
+          hBtn.onclick = function() { toggleSec2Hint(qid); };
+        })(q.id);
+        var hBox = document.createElement(`div`);
+        hBox.className = `hint-box`;
+        hBox.id = `hint-` + q.id;
+        hBox.setAttribute(`hidden`, ``);
+        hBox.textContent = q.hint;
+
+        hintRow.appendChild(hBtn);
+        hintRow.appendChild(hBox);
+        card.appendChild(hintRow);
+
+        grid.appendChild(card);
+      }
+    }
+
+    function resetSection2() {
+      state.sec2Solved = {};
+      state.sec2Wrong = {};
+      var fb = document.getElementById(`s2-feedback`);
+      if (fb) fb.setAttribute(`hidden`, ``);
+      renderSec2();
+      updateScoreboard();
+      saveAppState();
+    }
+
+    // ==================== SECTION 3: FILL IN THE BLANKS ====================
+    function setSec3Filter(flt) {
+      state.sec3Filter = flt;
+      var ids = [`all`, `rxn`, `def`];
+      for (var i = 0; i < ids.length; i++) {
+        var b = document.getElementById(`s3-filter-` + ids[i]);
+        if (b) {
+          if (ids[i] === flt) b.classList.add(`active`);
+          else b.classList.remove(`active`);
+        }
+      }
+      renderSec3();
+      saveAppState();
+    }
+
+    function answerSec3(bId, optIdx) {
+      if (state.sec3Solved[bId]) return;
+      var item = null;
+      for (var i = 0; i < BLANKS_ITEMS.length; i++) {
+        if (BLANKS_ITEMS[i].id === bId) { item = BLANKS_ITEMS[i]; break; }
+      }
+      if (!item) return;
+
+      if (item.choices[optIdx] === item.answer) {
+        state.sec3Solved[bId] = true;
+        recordAnswer(true);
+      } else {
+        if (!state.sec3Wrong[bId]) state.sec3Wrong[bId] = [];
+        if (state.sec3Wrong[bId].indexOf(optIdx) === -1) state.sec3Wrong[bId].push(optIdx);
+        recordAnswer(false);
+      }
+      renderSec3();
+    }
+
+    function renderSec3() {
+      var list = document.getElementById(`s3-list`);
+      if (!list) return;
+      list.innerHTML = ``;
+
+      for (var i = 0; i < BLANKS_ITEMS.length; i++) {
+        var it = BLANKS_ITEMS[i];
+        if (state.sec3Filter !== `all` && it.cat !== state.sec3Filter) continue;
+
+        var isSolved = !!state.sec3Solved[it.id];
+        var wrongs = state.sec3Wrong[it.id] || [];
+
+        var card = document.createElement(`article`);
+        card.className = `blank-card` + (isSolved ? ` solved` : ``);
+
+        var top = document.createElement(`div`);
+        top.className = `q-top`;
+        top.innerHTML = `<span class="q-tag">` + (it.cat === `rxn` ? `Քիմիական ռեակցիա` : `Սահմանում`) + `</span>` +
+          `<span class="q-tag` + (isSolved ? ` done` : ``) + `">` + (isSolved ? `Լրացված է ✓` : `#` + (i + 1)) + `</span>`;
+        card.appendChild(top);
+
+        var prompt = document.createElement(`div`);
+        prompt.className = `blank-prompt`;
+        var slotHtml = `<span class="blank-slot` + (isSolved ? ` filled` : ``) + `">` + (isSolved ? it.answer : `?`) + `</span>`;
+        prompt.innerHTML = it.before + slotHtml + it.after;
+        card.appendChild(prompt);
+
+        var choices = document.createElement(`div`);
+        choices.className = `choice-pills`;
+        for (var c = 0; c < it.choices.length; c++) {
+          var pBtn = document.createElement(`button`);
+          pBtn.type = `button`;
+          var cls = `choice-pill`;
+          if (isSolved && it.choices[c] === it.answer) cls += ` correct`;
+          else if (wrongs.indexOf(c) !== -1) cls += ` wrong`;
+          pBtn.className = cls;
+          pBtn.disabled = isSolved;
+          pBtn.textContent = it.choices[c];
+          (function(bid, idx) {
+            pBtn.onclick = function() { answerSec3(bid, idx); };
+          })(it.id, c);
+          choices.appendChild(pBtn);
+        }
+        card.appendChild(choices);
+
+        if (isSolved) {
+          var exp = document.createElement(`div`);
+          exp.className = `feedback-banner ok`;
+          exp.textContent = it.why;
+          card.appendChild(exp);
+        } else if (wrongs.length > 0) {
+          var errNote = document.createElement(`div`);
+          errNote.className = `feedback-banner err`;
+          errNote.textContent = `Այդ տարբերակը ճիշտ չէ․ ստուգիր ատոմների քանակը կամ սահմանումը և փորձիր մյուս տարբերակը։`;
+          card.appendChild(errNote);
+        }
+
+        list.appendChild(card);
+      }
+    }
+
+    function resetSection3() {
+      state.sec3Solved = {};
+      state.sec3Wrong = {};
+      renderSec3();
+      updateScoreboard();
+      saveAppState();
+    }
+
+    // ==================== SECTION 4: FORMULA BUILDER ====================
+    function getSubscriptStr(n) {
+      var map = { '0': `₀`, '1': `₁`, '2': `₂`, '3': `₃`, '4': `₄`, '5': `₅`, '6': `₆`, '7': `₇`, '8': `₈`, '9': `₉` };
+      return String(n).split(``).map(function(ch) { return map[ch] || ch; }).join(``);
+    }
+
+    function resetBuilderInputs() {
+      var ch = BUILDER_CHALLENGES[state.sec4Index] || BUILDER_CHALLENGES[0];
+      if (state.sec4Solved[ch.id]) {
+        builderInput = { ox: -2, lcm: String(ch.lcm), sub1: ch.sub1, sub2: ch.sub2 };
+      } else {
+        builderInput = { ox: null, lcm: ``, sub1: 1, sub2: 1 };
+      }
+    }
+
+    function selectChallenge(idx) {
+      state.sec4Index = idx;
+      resetBuilderInputs();
+      var fb = document.getElementById(`s4-feedback`);
+      if (fb) fb.setAttribute(`hidden`, ``);
+      renderSec4();
+      saveAppState();
+    }
+
+    function setBuilderOx(val) {
+      builderInput.ox = val;
+      renderSec4Workbench();
+    }
+
+    function setBuilderLcm(val) {
+      builderInput.lcm = String(val);
+      var inp = document.getElementById(`s4-lcm-input`);
+      if (inp && inp.value !== builderInput.lcm) inp.value = builderInput.lcm;
+    }
+
+    function adjustSub(which, delta) {
+      if (which === 1) {
+        builderInput.sub1 = Math.max(1, Math.min(9, builderInput.sub1 + delta));
+      } else {
+        builderInput.sub2 = Math.max(1, Math.min(9, builderInput.sub2 + delta));
+      }
+      renderSec4Workbench();
+    }
+
+    function checkBuilder() {
+      var ch = BUILDER_CHALLENGES[state.sec4Index] || BUILDER_CHALLENGES[0];
+      var fb = document.getElementById(`s4-feedback`);
+      if (!fb) return;
+
+      if (builderInput.ox !== -2) {
+        fb.className = `feedback-banner err`;
+        fb.textContent = `Քայլ 1․ Օքսիդներում թթվածնի օքսիդացման աստիճանը միշտ –2 է։ Ընտրիր «–2» կոճակը։`;
+        fb.removeAttribute(`hidden`);
+        recordAnswer(false);
+        return;
+      }
+
+      var lcmNum = parseInt(builderInput.lcm, 10);
+      if (lcmNum !== ch.lcm) {
+        fb.className = `feedback-banner err`;
+        fb.textContent = `Քայլ 2․ ` + ch.oa + `-ի և 2-ի ամենափոքր բազմապատիկը (ԱՓԲ) ` + ch.lcm + ` է, որպեսզի բաժանվի երկուսի վրա էլ առանց մնացորդի։`;
+        fb.removeAttribute(`hidden`);
+        recordAnswer(false);
+        return;
+      }
+
+      if (builderInput.sub1 !== ch.sub1 || builderInput.sub2 !== ch.sub2) {
+        fb.className = `feedback-banner err`;
+        fb.textContent = `Քայլ 3․ Բաժանիր ԱՓԲ-ն (` + ch.lcm + `) ՕԱ-ների վրա՝ ` + ch.elem + `-ի ինդեքսը = ` + ch.lcm + ` ÷ ` + ch.oa + ` = ` + ch.sub1 + `, իսկ O-ի ինդեքսը = ` + ch.lcm + ` ÷ 2 = ` + ch.sub2 + `։`;
+        fb.removeAttribute(`hidden`);
+        recordAnswer(false);
+        return;
+      }
+
+      var wasSolved = !!state.sec4Solved[ch.id];
+      state.sec4Solved[ch.id] = true;
+      var prettyFormula = ch.elem + (ch.sub1 > 1 ? getSubscriptStr(ch.sub1) : ``) + `O` + (ch.sub2 > 1 ? getSubscriptStr(ch.sub2) : ``);
+      fb.className = `feedback-banner ok`;
+      fb.textContent = `Գերազանց է․ ` + ch.name + `ի բանաձևն է ` + prettyFormula + ` (` + ch.sub1 + `×(+` + ch.oa + `) + ` + ch.sub2 + `×(–2) = 0)։`;
+      fb.removeAttribute(`hidden`);
+
+      if (!wasSolved) {
+        recordAnswer(true);
+      } else {
+        updateScoreboard();
+        saveAppState();
+      }
+      renderSec4Challenges();
+    }
+
+    function nextBuilderChallenge() {
+      var nextIdx = (state.sec4Index + 1) % BUILDER_CHALLENGES.length;
+      selectChallenge(nextIdx);
+    }
+
+    function renderSec4Challenges() {
+      var list = document.getElementById(`s4-challenges`);
+      if (!list) return;
+      list.innerHTML = ``;
+      for (var i = 0; i < BUILDER_CHALLENGES.length; i++) {
+        var ch = BUILDER_CHALLENGES[i];
+        var isSolved = !!state.sec4Solved[ch.id];
+        var isActive = (i === state.sec4Index);
+        var btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `chal-btn` + (isActive ? ` active` : ``) + (isSolved ? ` solved` : ``);
+        btn.innerHTML = `<span>` + ch.elem + ` (+` + ch.oa + `) + O</span>` +
+          `<span>` + (isSolved ? `✓` : (i + 1)) + `</span>`;
+        (function(idx) {
+          btn.onclick = function() { selectChallenge(idx); };
+        })(i);
+        list.appendChild(btn);
+      }
+    }
+
+    function renderSec4Workbench() {
+      var ch = BUILDER_CHALLENGES[state.sec4Index] || BUILDER_CHALLENGES[0];
+      var tag = document.getElementById(`s4-chal-tag`);
+      var title = document.getElementById(`s4-chal-title`);
+      var givenOa = document.getElementById(`s4-given-oa`);
+      var lcmLabel = document.getElementById(`s4-lcm-label`);
+      var lcmInp = document.getElementById(`s4-lcm-input`);
+      var lcmPresets = document.getElementById(`s4-lcm-presets`);
+      var sub1Label = document.getElementById(`s4-sub1-label`);
+      var sub1Val = document.getElementById(`s4-sub1-val`);
+      var sub2Val = document.getElementById(`s4-sub2-val`);
+      var preview = document.getElementById(`s4-preview`);
+      var balPill = document.getElementById(`s4-balance-pill`);
+
+      if (tag) tag.textContent = `Առաջադրանք ` + (state.sec4Index + 1) + ` / ` + BUILDER_CHALLENGES.length;
+      if (title) title.textContent = `Կազմիր ` + ch.name + `ի բանաձևը`;
+      if (givenOa) givenOa.textContent = `+` + ch.oa;
+      if (lcmLabel) lcmLabel.textContent = `ԱՓԲ (` + ch.oa + ` և 2)`;
+      if (sub1Label) sub1Label.textContent = ch.elem + ` տարրի ինդեքս (x)`;
+      if (sub1Val) sub1Val.textContent = String(builderInput.sub1);
+      if (sub2Val) sub2Val.textContent = String(builderInput.sub2);
+      if (lcmInp && lcmInp.value !== builderInput.lcm) lcmInp.value = builderInput.lcm;
+
+      // Ox choice buttons
+      var oxVals = [-1, -2, 2];
+      for (var k = 0; k < oxVals.length; k++) {
+        var ob = document.getElementById(`ox-btn-` + oxVals[k]);
+        if (ob) {
+          ob.className = `choice-pill btn-sm` + (builderInput.ox === oxVals[k] ? (oxVals[k] === -2 ? ` correct` : ` wrong`) : ``);
+        }
+      }
+
+      // LCM quick preset buttons
+      if (lcmPresets) {
+        lcmPresets.innerHTML = ``;
+        var candidates = [ch.lcm, ch.oa * 2, ch.oa + 2];
+        var unique = [];
+        for (var u = 0; u < candidates.length; u++) {
+          if (unique.indexOf(candidates[u]) === -1) unique.push(candidates[u]);
+        }
+        unique.sort(function(a, b) { return a - b; });
+        for (var p = 0; p < unique.length; p++) {
+          var pb = document.createElement(`button`);
+          pb.type = `button`;
+          pb.className = `roman-chip`;
+          pb.textContent = `ԱՓԲ = ` + unique[p];
+          (function(val) {
+            pb.onclick = function() { setBuilderLcm(val); };
+          })(unique[p]);
+          lcmPresets.appendChild(pb);
+        }
+      }
+
+      // Live preview
+      if (preview) {
+        var oxLabel = builderInput.ox === null ? `?` : (builderInput.ox > 0 ? `+` + builderInput.ox : `–` + Math.abs(builderInput.ox));
+        var s1Html = builderInput.sub1 > 1 ? `<span class="sub-num">` + builderInput.sub1 + `</span>` : ``;
+        var s2Html = builderInput.sub2 > 1 ? `<span class="sub-num">` + builderInput.sub2 + `</span>` : ``;
+        preview.innerHTML =
+          `<div class="elem-unit"><span class="oa-sup">+` + ch.oa + `</span><div>` + ch.elem + s1Html + `</div></div>` +
+          `<div class="elem-unit"><span class="oa-sup ox">` + oxLabel + `</span><div>O` + s2Html + `</div></div>`;
+      }
+
+      // Charge balance pill
+      if (balPill) {
+        var sum = builderInput.sub1 * ch.oa + builderInput.sub2 * (-2);
+        var sumStr = sum > 0 ? `+` + sum : String(sum);
+        balPill.textContent = `Լիցքերի գումարը՝ ` + sumStr;
+        if (sum === 0 && builderInput.ox === -2) {
+          balPill.classList.add(`balanced`);
+        } else {
+          balPill.classList.remove(`balanced`);
+        }
+      }
+    }
+
+    function renderSec4() {
+      renderSec4Challenges();
+      renderSec4Workbench();
+    }
+
+    function resetSection4() {
+      state.sec4Solved = {};
+      state.sec4Index = 0;
+      resetBuilderInputs();
+      var fb = document.getElementById(`s4-feedback`);
+      if (fb) fb.setAttribute(`hidden`, ``);
+      renderSec4();
+      updateScoreboard();
+      saveAppState();
+    }
+
+    // ==================== INITIALIZATION ====================
+    function renderAll() {
+      switchSection(state.activeSection);
+      setSec1Mode(state.sec1Mode);
+      setPairSet(state.pairSetIdx);
+      renderSec1Sort();
+      setSec2Mode(state.sec2Mode);
+      setSec3Filter(state.sec3Filter);
+      resetBuilderInputs();
+      renderSec4();
+      updateScoreboard();
+    }
+
+    async function initApp() {
+      await loadAppState();
+      initPairRightOrder();
+      renderAll();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
