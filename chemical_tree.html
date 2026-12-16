@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Ինտերակտիվ Քիմիական Տոնածառ — 7-րդ դասարանի կրկնություն</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+Armenian:wght@400..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #eadcf8;
+      --tertiary: #0096cc;
+      --tertiary-soft: #dff4fc;
+      --error: #c53030;
+      --error-soft: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #138a56;
+      --positive-soft: #dff7eb;
+      --on-positive: #ffffff;
+      --warning: #d96a00;
+      --warning-soft: #fff1e0;
+
+      /* Focus ring */
+      --focus: #c2207f;
+
+      /* Festive Tree & Ornament Palette */
+      --tree-pine: #197a4f;
+      --tree-pine-light: #249b66;
+      --tree-pine-dark: #115838;
+      --tree-snow-cap: #ffffff;
+      --tree-garland: #f5b700;
+      --tree-trunk: #8b5530;
+      --tree-trunk-dark: #683d20;
+      --tree-pot: #c2207f;
+      --tree-pot-rim: #f080c0;
+      --tree-sky-top: #ff5722;
+      --tree-sky-bottom: #fef7ff;
+      --slot-empty-bg: #fff8fd;
+      --slot-empty-stroke: #a58bb0;
+
+      --orn-pink: #e03090;
+      --orn-grape: #7c52aa;
+      --orn-sky: #0096cc;
+      --orn-tangerine: #eb7300;
+      --orn-emerald: #19a368;
+      --orn-gold: #f5b700;
+      --orn-gold-ink: #4a3100;
+      --orn-crimson: #d93654;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans Armenian', 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-emerald: 0 4px 16px rgb(19 138 86 / 0.22);
+      --shadow-gold: 0 4px 18px rgb(245 183 0 / 0.34);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Fireworks Canvas Overlay */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Top Header / Hero Band */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .hero-intro {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--body-size);
+    }
+
+    /* Scoreboard Cluster */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .stat-card.pink-shadow { box-shadow: var(--shadow-pink); }
+    .stat-card.grape-shadow { box-shadow: var(--shadow-grape); }
+
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .stat-value.accent { color: var(--primary); }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .stat-actions-card {
+      grid-column: 1 / -1;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Victory Banner (hidden until 18/18) */
+    .victory-banner {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-gold);
+      border: 3px solid var(--orn-gold);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .victory-banner.visible { display: flex; }
+
+    .victory-text h2 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .victory-text p {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Column: Tree Stage */
+    .tree-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .tree-stage {
+      position: relative;
+      background: linear-gradient(180deg, var(--tree-sky-top) 0%, var(--tree-sky-bottom) 100%);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #snow-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tree-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    /* SVG Ornament Slots */
+    .tree-tier-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface-variant);
+    }
+
+    .tree-garland {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 2.5;
+      stroke-dasharray: 5 5;
+      transition: stroke var(--dur-long) var(--ease-out);
+    }
+    .tree-garland.lit {
+      stroke: var(--orn-gold);
+      stroke-dasharray: none;
+      stroke-width: 3.5;
+    }
+
+    .ornament-slot {
+      cursor: pointer;
+      outline: none;
+    }
+    .ornament-slot:focus-visible .slot-focus-ring {
+      opacity: 1;
+    }
+
+    .slot-focus-ring {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      opacity: 0;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .ornament-slot.active .slot-active-halo {
+      opacity: 1;
+    }
+    .slot-active-halo {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 3;
+      stroke-dasharray: 6 4;
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    .slot-empty-shape {
+      fill: var(--slot-empty-bg);
+      stroke: var(--slot-empty-stroke);
+      stroke-width: 2.2;
+      stroke-dasharray: 5 3;
+      transition: transform var(--dur-short) var(--ease-bounce), fill var(--dur-short);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ornament-slot:hover .slot-empty-shape,
+    .ornament-slot.active .slot-empty-shape {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      transform: scale(1.08);
+    }
+
+    .slot-empty-text {
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 800;
+      fill: var(--on-surface-variant);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .slot-filled-group {
+      display: none;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .ornament-slot.solved .slot-empty-group { display: none; }
+    .ornament-slot.solved .slot-filled-group {
+      display: block;
+      animation: ornamentPop var(--dur-long) var(--ease-bounce);
+    }
+
+    .ornament-slot.solved:hover .slot-filled-group {
+      transform: scale(1.09);
+    }
+
+    .ornament-cap {
+      fill: var(--orn-gold);
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+    }
+
+    .ornament-shine {
+      fill: var(--tree-snow-cap);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .ornament-symbol {
+      font-family: var(--font-headline);
+      font-size: 14px;
+      font-weight: 900;
+      fill: var(--on-primary);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .ornament-symbol.dark-ink {
+      fill: var(--orn-gold-ink);
+    }
+
+    .ornament-z {
+      font-family: var(--font-label);
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: var(--on-primary);
+      text-anchor: middle;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .ornament-z.dark-ink {
+      fill: var(--orn-gold-ink);
+    }
+
+    .sparkle-burst {
+      fill: var(--orn-gold-light);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    /* Passport / Element Fact Well below Tree */
+    .passport-well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .passport-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .passport-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .passport-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .fact-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Right Column: Quiz Deck & Active Card */
+    .quiz-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tag-grape {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    .question-text {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      background: var(--surface-container);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 600;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.98); }
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--label-size);
+    }
+
+    .option-btn.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-emerald);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+      animation: gentleShake 300ms var(--ease-out);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-box {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      gap: var(--space-sm);
+      flex-direction: column;
+    }
+    .feedback-box.visible { display: flex; }
+    .feedback-box.success {
+      background: var(--positive-soft);
+      color: var(--on-surface);
+    }
+    .feedback-box.retry {
+      background: var(--warning-soft);
+      color: var(--on-surface);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-box.success .feedback-title { color: var(--positive); }
+    .feedback-box.retry .feedback-title { color: var(--warning); }
+
+    .feedback-body {
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .feedback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Card Deck Selector */
+    .deck-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+
+    .filter-pill {
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(118px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-card {
+      min-height: 68px;
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .mini-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+    }
+    .mini-card.active {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .mini-card.solved {
+      background: var(--positive-soft);
+    }
+    .mini-card.solved.active {
+      border-color: var(--positive);
+      box-shadow: var(--shadow-emerald);
+    }
+
+    .mini-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .mini-symbol {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .mini-z {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .mini-name {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Key Curriculum Takeaways Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .takeaway-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .takeaway-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .takeaway-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .takeaway-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .takeaway-card:nth-child(3n+2) h3 { color: var(--secondary); }
+    .takeaway-card:nth-child(3n+3) h3 { color: var(--positive); }
+
+    .takeaway-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .source-footer {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-xs) var(--space-lg);
+    }
+
+    @keyframes ornamentPop {
+      0% { transform: scale(0.35); opacity: 0.2; }
+      70% { transform: scale(1.14); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes popIn {
+      0% { transform: translateY(8px) scale(0.96); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Responsive layout */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-intro,
+      .tree-card,
+      .quiz-card,
+      .deck-card {
+        padding: var(--space-md);
+      }
+      .scoreboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .tree-stage {
+        min-height: 400px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-grid">
+    <!-- Top Hero & Scoreboard -->
+    <header class="hero-grid">
+      <div class="hero-intro">
+        <div class="kicker-row">
+          <span class="badge">7-րդ դասարան · Տարեվերջյան կրկնություն</span>
+          <span class="badge badge-grape">Ատոմից մինչև մոլեկուլ</span>
+        </div>
+        <h1 class="display">Ինտերակտիվ <em>Քիմիական</em> Տոնածառ</h1>
+        <p class="hero-lede">
+          Ընտրի՛ր հարց-քարտը կամ սեղմի՛ր տոնածառի դատարկ զարդի վրա․ ճիշտ պատասխանելիս քիմիական տարրը կամ մոլեկուլը վառ լույսով կամրանա տոնածառի իր հարկում։
+        </p>
+      </div>
+
+      <div class="scoreboard-grid">
+        <div class="stat-card">
+          <span class="stat-label">Զարդարված է</span>
+          <span class="stat-value" id="stat-progress">0 / 18</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="stat-card pink-shadow">
+          <span class="stat-label">Քիմիական միավորներ</span>
+          <span class="stat-value accent" id="stat-score">0</span>
+          <span class="stat-label" id="stat-streak">Անընդմեջ ճիշտ՝ 0</span>
+        </div>
+
+        <div class="stat-actions-card">
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="snow-toggle-btn" aria-pressed="true" onclick="toggleSnow()">
+              <i data-lucide="snowflake" aria-hidden="true"></i>
+              <span>Ձյուն՝ միացված</span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="reset-tree-btn" onclick="handleResetClick(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span>Նորից սկսել</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Victory Celebration Banner (shown when 18/18 ornaments placed) -->
+    <section class="victory-banner" id="victory-banner" aria-live="polite">
+      <div class="victory-text">
+        <h2>Շնորհավո՛ր։ Քիմիական Տոնածառը լիովին զարդարված է։</h2>
+        <p id="victory-summary">Դու հաջողությամբ կրկնեցիր 7-րդ դասարանի քիմիայի բոլոր գլխավոր թեմաները։</p>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="launchFireworksShow()">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>Կրկին հրավառություն</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="handleResetClick(this)">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>Նորից խաղալ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <section class="workspace-grid" aria-label="Քիմիական տոնածառ և հարցերի վահանակ">
+      <!-- Left: Interactive Tree Skeleton -->
+      <div class="tree-card">
+        <div class="section-head">
+          <h2 class="section-title">Տոնածառի քիմիական կմախքը</h2>
+          <span class="badge badge-grape" id="tree-status-badge">Ընտրի՛ր ցանկացած տեղ</span>
+        </div>
+
+        <div class="tree-stage" id="tree-stage">
+          <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+          <svg xmlns="http://www.w3.org/2000/svg" class="tree-svg" viewBox="0 0 560 695" role="img" aria-label="Քիմիական տոնածառի ինտերակտիվ սխեմա՝ գագաթից մինչև բուն">
+            <!-- Tier labels on left -->
+            <text class="tree-tier-label" x="14" y="72">Գագաթ</text>
+            <text class="tree-tier-label" x="14" y="158">1-ին շարք</text>
+            <text class="tree-tier-label" x="14" y="254">2-րդ շարք</text>
+            <text class="tree-tier-label" x="14" y="366">3-րդ շարք</text>
+            <text class="tree-tier-label" x="14" y="498">4-րդ շարք</text>
+            <text class="tree-tier-label" x="14" y="632">Բուն</text>
+
+            <!-- Trunk & Root Platform -->
+            <rect x="262" y="538" width="66" height="58" rx="10" fill="var(--tree-trunk-dark)" />
+            <rect x="134" y="584" width="322" height="92" rx="24" fill="var(--tree-trunk)" />
+            <rect x="146" y="592" width="298" height="76" rx="18" fill="var(--tree-trunk-dark)" opacity="0.28" />
+
+            <!-- Tier 4 Branch -->
+            <path d="M 295 365 L 498 552 Q 396 574 295 568 Q 194 574 92 552 Z" fill="var(--tree-pine-dark)" />
+            <path d="M 295 372 L 486 544 Q 390 564 295 558 Q 200 564 104 544 Z" fill="var(--tree-pine)" />
+
+            <!-- Tier 3 Branch -->
+            <path d="M 295 256 L 456 422 Q 376 442 295 436 Q 214 442 134 422 Z" fill="var(--tree-pine-dark)" />
+            <path d="M 295 262 L 444 414 Q 370 432 295 426 Q 220 432 146 414 Z" fill="var(--tree-pine-light)" />
+
+            <!-- Tier 2 Branch -->
+            <path d="M 295 162 L 414 300 Q 354 316 295 312 Q 236 316 176 300 Z" fill="var(--tree-pine-dark)" />
+            <path d="M 295 168 L 404 293 Q 350 308 295 304 Q 240 308 186 293 Z" fill="var(--tree-pine)" />
+
+            <!-- Tier 1 Branch -->
+            <path d="M 295 86 L 372 194 Q 333 206 295 204 Q 257 206 218 194 Z" fill="var(--tree-pine-dark)" />
+            <path d="M 295 92 L 362 188 Q 328 198 295 196 Q 262 198 228 188 Z" fill="var(--tree-pine-light)" />
+
+            <!-- Decorative Garlands per Tier -->
+            <path id="garland-1" class="tree-garland" d="M 238 158 Q 295 178 352 158" />
+            <path id="garland-2" class="tree-garland" d="M 205 258 Q 295 282 385 258" />
+            <path id="garland-3" class="tree-garland" d="M 166 372 Q 295 402 424 372" />
+            <path id="garland-4" class="tree-garland" d="M 126 504 Q 295 538 464 504" />
+
+            <!-- Dynamic Ornament Slots Container (rendered by JS) -->
+            <g id="tree-ornaments-layer"></g>
+          </svg>
+        </div>
+
+        <!-- Element / Compound Passport Well -->
+        <div class="passport-well" id="passport-well" aria-live="polite">
+          <div class="passport-header">
+            <h3 class="passport-title" id="passport-title">Քիմիական անձնագիր</h3>
+            <span class="badge" id="passport-badge">Սպասում է զարդարման</span>
+          </div>
+          <p id="passport-desc" style="margin: 0; color: var(--on-surface-variant);">
+            Պատասխանի՛ր քարտի հարցին․ զարդը կամրանա տոնածառին, իսկ այստեղ կբացվի տարրի կամ մոլեկուլի քիմիական անձնագիրը։
+          </p>
+          <div class="passport-facts" id="passport-facts"></div>
+        </div>
+      </div>
+
+      <!-- Right: Question Card & Element Deck -->
+      <div class="quiz-column">
+        <!-- Active Question Card -->
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-meta">
+            <span class="badge" id="q-tier-badge">Գագաթ</span>
+            <span class="tag-grape" id="q-target-tag">H · Z = 1</span>
+            <span class="tag-grape" id="q-topic-tag">Ատոմի կառուցվածք</span>
+          </div>
+
+          <p class="question-text" id="question-text">Հարցը բեռնվում է…</p>
+
+          <div class="options-list" id="options-list"></div>
+
+          <div class="feedback-box" id="feedback-box" aria-live="polite">
+            <p class="feedback-title" id="feedback-title"></p>
+            <p class="feedback-body" id="feedback-body"></p>
+            <div class="feedback-actions" id="feedback-actions"></div>
+          </div>
+        </div>
+
+        <!-- Question Card Selector Grid -->
+        <div class="deck-card">
+          <div class="section-head">
+            <h2 class="section-title">Քարտ-հարցերի հավաքածու</h2>
+            <div class="filter-pills" role="group" aria-label="Զտել հարցերը">
+              <button type="button" class="filter-pill active" id="filter-all" onclick="setFilter('all')">Բոլորը (18)</button>
+              <button type="button" class="filter-pill" id="filter-todo" onclick="setFilter('todo')">Մնացած</button>
+              <button type="button" class="filter-pill" id="filter-done" onclick="setFilter('done')">Զարդարված</button>
+            </div>
+          </div>
+
+          <div class="deck-grid" id="deck-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key 7th-Grade Takeaways Strip -->
+    <section class="summary-grid" aria-label="Հիմնական ամփոփում">
+      <article class="takeaway-card">
+        <h3>Մոլեկուլների երկրաչափությունը</h3>
+        <p>Ատոմները միանում են խիստ որոշակի անկյուններով․ ջրի մոլեկուլը (H₂O) անկյունային է (104.5°), CO₂-ը՝ գծային (180°), իսկ մեթանը (CH₄)՝ տետրաէդրային (109.5°)։</p>
+      </article>
+      <article class="takeaway-card">
+        <h3>Բյուրեղային սիմետրիա</h3>
+        <p>Մակրոաշխարհի բյուրեղի ձևը (օրինակ՝ կերակրի աղի՝ NaCl-ի խորանարդը) արտացոլում է ատոմների ու իոնների ներքին կանոնավոր երկրաչափական դասավորությունը։</p>
+      </article>
+      <article class="takeaway-card">
+        <h3>Քանակական քիմիա</h3>
+        <p>Զանգվածային բաժինը (ω = m<sub>նյութ</sub> / m<sub>լուծույթ</sub> · 100%), Ar-ը, Mr-ը և զանգվածի պահպանման օրենքը կապում են քիմիան հանրահաշվի հետ։</p>
+      </article>
+    </section>
+
+    <footer class="source-footer">
+      Աղբյուրներ՝ «Քիմիա 7» դասագիրք (Զանգակ-97, 2023) և «Անտեսանելի միկրոաշխարհից մինչև տեսանելի մակրոաշխարհ․ Նյութի երկրաչափությունը» 7-րդ դասարանի նախագծային պլան։
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const TREE_ITEMS = [
+      {
+        id: `H`,
+        symbol: `H`,
+        zLabel: `Z=1`,
+        name: `Ջրածին`,
+        tier: 0,
+        tierName: `🌟 Գագաթ (Աստղ)`,
+        topic: `Ատոմի կառուցվածք`,
+        shape: `star`,
+        x: 295,
+        y: 66,
+        colorVar: `--orn-gold`,
+        darkInk: true,
+        question: `Ես Տոնածառի գագաթի աստղն եմ՝ Պարբերական համակարգի առաջին տարրը (Z = 1)։ Իմ ատոմի միջուկում կա 1 պրոտոն, իսկ թաղանթում՝ 1 էլեկտրոն։ Ո՞րն է իմ անունը և հարաբերական ատոմային զանգվածը (Ar)։`,
+        options: [
+          `Հելիում (He), Ar = 4`,
+          `Ջրածին (H), Ar = 1`,
+          `Լիթիում (Li), Ar = 7`,
+          `Թթվածին (O), Ar = 16`
+        ],
+        correct: 1,
+        hint: `Հիշի՛ր՝ կարգաթիվը ցույց է տալիս պրոտոնների թիվը (1)։ Ամենաթեթև տարրի հարաբերական ատոմային զանգվածը 1 է։`,
+        explanation: `Ճիշտ է։ Ջրածինը (H, Z = 1, Ar = 1) Տիեզերքի ամենաթեթև և ամենատարածված տարրն է, որի պարզ նյութը երկատոմ գազ է (H₂)։`,
+        facts: [`Z = 1 (1p⁺, 1e⁻)`, `Ar = 1`, `Վալենտականություն՝ I`, `Մոլեկուլ՝ H₂`]
+      },
+      {
+        id: `O`,
+        symbol: `O`,
+        zLabel: `Z=8`,
+        name: `Թթվածին`,
+        tier: 1,
+        tierName: `🌲 1-ին շարք`,
+        topic: `Ատոմ և վալենտականություն`,
+        shape: `ball`,
+        x: 256,
+        y: 148,
+        colorVar: `--orn-pink`,
+        darkInk: false,
+        question: `Առանց ինձ հնարավոր չէ շնչել և վառել տոնական մոմերը։ Ես Երկրի կեղևում ամենատարածված տարրն եմ, ունեմ 8 պրոտոն (Z = 8) և միացություններում հաստատուն II վալենտականություն։ Ո՞ր տարրն եմ ես։`,
+        options: [
+          `Ազոտ (N)`,
+          `Թթվածին (O)`,
+          `Ածխածին (C)`,
+          `Քլոր (Cl)`
+        ],
+        correct: 1,
+        hint: `Պարբերական համակարգում 8-րդ կարգաթիվը պատկանում է օդի մոտ 21%-ը կազմող գազի տարրին։`,
+        explanation: `Ապրե՛ս։ Թթվածինը (O, Z = 8, Ar = 16) կազմում է օդի մոտ 21%-ը (O₂) և միացություններում երկվալենտ է։`,
+        facts: [`Z = 8`, `Ar = 16`, `Վալենտականություն՝ II`, `Երկրի կեղևի #1 տարր`]
+      },
+      {
+        id: `N`,
+        symbol: `N`,
+        zLabel: `Z=7`,
+        name: `Ազոտ`,
+        tier: 1,
+        tierName: `🌲 1-ին շարք`,
+        topic: `Քիմիական բանաձև և վալենտականություն`,
+        shape: `ball`,
+        x: 334,
+        y: 148,
+        colorVar: `--orn-sky`,
+        darkInk: false,
+        question: `Ես կազմում եմ մեր շնչած օդի ծավալի ամենամեծ մասը՝ մոտ 78%-ը (Z = 7)։ Ջրածնի հետ առաջացնում եմ ամոնիակ (NH₃)։ Ի՞նչ վալենտականություն ունի ազոտը NH₃ մոլեկուլում։`,
+        options: [
+          `I`,
+          `II`,
+          `III`,
+          `IV`
+        ],
+        correct: 2,
+        hint: `Ջրածինը միավալենտ է (I)։ Ազոտի մեկ ատոմը NH₃-ում միացրել է 3 հատ ջրածնի ատոմ։`,
+        explanation: `Գերազա՛նց է։ Ազոտը (N, Z = 7, Ar = 14) ամոնիակի մոլեկուլում՝ NH₃-ում, եռավալենտ է (III)։`,
+        facts: [`Z = 7`, `Ar = 14`, `NH₃-ում՝ III վալենտ`, `Օդի 78%-ը (N₂)`]
+      },
+      {
+        id: `Ne`,
+        symbol: `Ne`,
+        zLabel: `Z=10`,
+        name: `Նեոն`,
+        tier: 2,
+        tierName: `🌲 2-րդ շարք`,
+        topic: `Պարբերական համակարգ`,
+        shape: `ball`,
+        x: 222,
+        y: 248,
+        colorVar: `--orn-tangerine`,
+        darkInk: false,
+        question: `Տոնական ցուցանակները հաճախ լուսավորվում են իմ վառ կարմրանարնջագույն լույսով։ Ես XVIII խմբի ազնիվ գազ եմ (Z = 10, Ar = 20)։ Քանի՞ էլեկտրոն կա իմ չեզոք ատոմում։`,
+        options: [
+          `8 էլեկտրոն`,
+          `10 էլեկտրոն`,
+          `18 էլեկտրոն`,
+          `20 էլեկտրոն`
+        ],
+        correct: 1,
+        hint: `Ատոմում էլեկտրոնների ընդհանուր թիվը միշտ հավասար է պրոտոնների թվին՝ կարգաթվին (Z)։`,
+        explanation: `Ճիշտ է։ Նեոնի (Ne) կարգաթիվը 10 է, ուստի ունի 10 պրոտոն և 10 էլեկտրոն։ Այն իներտ գազ է։`,
+        facts: [`Z = 10 (10e⁻)`, `Ar = 20`, `XVIII խումբ (ազնիվ գազ)`, `Լուսավորման գազ`]
+      },
+      {
+        id: `P`,
+        symbol: `P`,
+        zLabel: `Z=15`,
+        name: `Ֆոսֆոր`,
+        tier: 2,
+        tierName: `🌲 2-րդ շարք`,
+        topic: `Մետաղներ և ոչմետաղներ`,
+        shape: `ball`,
+        x: 295,
+        y: 236,
+        colorVar: `--orn-grape`,
+        darkInk: false,
+        question: `Լուցկու հատիկը տուփի կողին շփելիս բոցավառվում է իմ «կարմիր» տարատեսակը (քիմիական երևույթ)։ Իմ կարգաթիվը 15 է (Ar = 31)։ Ո՞ր խմբին եմ պատկանում ըստ պարզ նյութերի դասակարգման։`,
+        options: [
+          `Ալկալիական մետաղներ`,
+          `Ոչմետաղներ`,
+          `Ազնիվ գազեր`,
+          `Հալոգեններ`
+        ],
+        correct: 1,
+        hint: `Կարմիր ֆոսֆորը մետաղական փայլ չունի, փխրուն փոշի է և գտնվում է XV խմբում։`,
+        explanation: `Շատ ճիշտ է։ Ֆոսֆորը (P, Z = 15, Ar = 31) ոչմետաղ է։ Լուցկու բոցավառումը քիմիական երևույթի դասական օրինակ է։`,
+        facts: [`Z = 15`, `Ar = 31`, `Ոչմետաղ (XV խումբ)`, `Կարմիր ֆոսֆոր (լուցկի)`]
+      },
+      {
+        id: `C`,
+        symbol: `C`,
+        zLabel: `Z=6`,
+        name: `Ածխածին`,
+        tier: 2,
+        tierName: `🌲 2-րդ շարք`,
+        topic: `Վալենտականություն և երկրաչափություն`,
+        shape: `ball`,
+        x: 368,
+        y: 248,
+        colorVar: `--orn-emerald`,
+        darkInk: false,
+        question: `Ես կազմում եմ թե՛ կարծր ալմաստը, թե՛ մատիտի գրաֆիտը։ Մեթանի (CH₄) մոլեկուլում ես կապվում եմ 4 ջրածնի ատոմի հետ՝ կազմելով տարածական տետրաէդր (109.5°)։ Ո՞րն է իմ վալենտականությունը։`,
+        options: [
+          `II`,
+          `III`,
+          `IV`,
+          `I`
+        ],
+        correct: 2,
+        hint: `Տետրաէդրը ունի 4 գագաթ, և CH₄-ում ածխածինը միացրել է 4 միավալենտ ջրածնի ատոմ։`,
+        explanation: `Հրաշալի՛ է։ Ածխածինը (C, Z = 6, Ar = 12) մեթանում և CO₂-ում չորսվալենտ է (IV)՝ կազմելով տետրաէդրային կառուցվածք։`,
+        facts: [`Z = 6`, `Ar = 12`, `Վալենտականություն՝ IV`, `Ալմաստ և գրաֆիտ`]
+      },
+      {
+        id: `Na`,
+        symbol: `Na`,
+        zLabel: `Z=11`,
+        name: `Նատրիում`,
+        tier: 3,
+        tierName: `🌲 3-րդ շարք`,
+        topic: `Ալկալիական մետաղներ և բյուրեղացանց`,
+        shape: `ball`,
+        x: 186,
+        y: 362,
+        colorVar: `--orn-sky`,
+        darkInk: false,
+        question: `Ես 1-ին խմբի փափուկ ալկալիական մետաղ եմ (Z = 11, Ar = 23) և բուռն փոխազդում եմ ջրի հետ (2Na + 2H₂O = 2NaOH + H₂)։ Ի՞նչ խորանարդաձև բյուրեղ առաջացնող նյութ եմ կազմում քլորի հետ։`,
+        options: [
+          `Շաքարավազ`,
+          `Կերակրի աղ (NaCl)`,
+          `Կավիճ`,
+          `Գետի ավազ`
+        ],
+        correct: 1,
+        hint: `Խոհանոցում ամենահայտնի սպիտակ բյուրեղային համեմունքը՝ նատրիումի քլորիդն է։`,
+        explanation: `Ճիշտ է։ Նատրիումը (Na) քլորի հետ կազմում է կերակրի աղ (NaCl), որի մակրոսկոպիկ բյուրեղը կանոնավոր խորանարդ է։`,
+        facts: [`Z = 11`, `Ar = 23`, `I խումբ (ալկալիական)`, `NaCl խորանարդ բյուրեղ`]
+      },
+      {
+        id: `Cl`,
+        symbol: `Cl`,
+        zLabel: `Z=17`,
+        name: `Քլոր`,
+        tier: 3,
+        tierName: `🌲 3-րդ շարք`,
+        topic: `Հալոգեններ և իզոտոպներ`,
+        shape: `ball`,
+        x: 259,
+        y: 350,
+        colorVar: `--orn-pink`,
+        darkInk: false,
+        question: `Ես XVII խմբի հալոգեն եմ (Z = 17)։ Ունեմ ³⁵Cl և ³⁷Cl բնական իզոտոպներ, ուստի իմ Ar = 35.5 է։ Ի՞նչ վալենտականություն ունեմ ես կերակրի աղի (NaCl) բանաձևում։`,
+        options: [
+          `I`,
+          `II`,
+          `IV`,
+          `VII`
+        ],
+        correct: 0,
+        hint: `NaCl-ում նատրիումը միավալենտ է (I), իսկ ատոմների հարաբերությունը 1 : 1 է։`,
+        explanation: `Կեցցե՛ս։ NaCl-ում քլորը միավալենտ է (I)։ Իզոտոպների պատճառով քլորի հարաբերական ատոմային զանգվածը կոտորակային է (35.5)։`,
+        facts: [`Z = 17`, `Ar = 35.5`, `Իզոտոպներ՝ ³⁵Cl, ³⁷Cl`, `XVII խումբ (հալոգեն)`]
+      },
+      {
+        id: `Ca`,
+        symbol: `Ca`,
+        zLabel: `Z=20`,
+        name: `Կալցիում`,
+        tier: 3,
+        tierName: `🌲 3-րդ շարք`,
+        topic: `Քիմիական ռեակցիաների տիպեր`,
+        shape: `ball`,
+        x: 332,
+        y: 350,
+        colorVar: `--orn-gold`,
+        darkInk: true,
+        question: `Ես մտնում եմ ոսկորների և կավճի բաղադրության մեջ (Z = 20, Ar = 40)։ Իմ օքսիդը՝ CaO-ն, ջրին միանալիս ընթանում է CaO + H₂O = Ca(OH)₂ փոխարկումը։ Ռեակցիայի ո՞ր տիպն է սա։`,
+        options: [
+          `Քայքայման ռեակցիա`,
+          `Միացման ռեակցիա`,
+          `Ֆիզիկական երևույթ`,
+          `Բաժանում թորումով`
+        ],
+        correct: 1,
+        hint: `Հավասարման ձախ կողմում երկու նյութ է, իսկ աջ կողմում՝ մեկ նոր նյութ։`,
+        explanation: `Ճիշտ է։ Երկու նյութից՝ CaO-ից և H₂O-ից ստացվում է մեկ բարդ նյութ՝ Ca(OH)₂։ Դա միացման ռեակցիա է։`,
+        facts: [`Z = 20`, `Ar = 40`, `II խումբ`, `Միացում՝ CaO + H₂O`]
+      },
+      {
+        id: `I`,
+        symbol: `I`,
+        zLabel: `Z=53`,
+        name: `Յոդ`,
+        tier: 3,
+        tierName: `🌲 3-րդ շարք`,
+        topic: `Լուծույթներ և խառնուրդներ`,
+        shape: `ball`,
+        x: 405,
+        y: 362,
+        colorVar: `--orn-grape`,
+        darkInk: false,
+        question: `Ես սև-մանուշակագույն պինդ հալոգեն եմ (Z = 53, Ar = 127)։ Դեղատուփում իմ էթիլսպիրտային լուծույթը ախտահանիչ է։ Ինչի՞ օրինակ է «բժշկական յոդը» քիմիայում։`,
+        options: [
+          `Պարզ նյութի`,
+          `Համասեռ խառնուրդի (լուծույթի)`,
+          `Անհամասեռ ցեխաջրի`,
+          `Քայքայման ռեակցիայի`
+        ],
+        correct: 1,
+        hint: `Այն բաղկացած է երկու նյութից՝ պինդ յոդից և հեղուկ էթիլսպիրտից, որոնք հավասարաչափ խառնված են։`,
+        explanation: `Ապրե՛ս։ Բժշկական յոդը համասեռ խառնուրդ է՝ յոդի լուծույթը էթիլսպիրտի մեջ (չափորոշչային օրինակ 7-րդ դասարանի դասագրքից)։`,
+        facts: [`Z = 53`, `Ar = 127`, `XVII խումբ (հալոգեն)`, `Սպիրտային լուծույթ`]
+      },
+      {
+        id: `Fe`,
+        symbol: `Fe`,
+        zLabel: `Z=26`,
+        name: `Երկաթ`,
+        tier: 4,
+        tierName: `🌲 4-րդ շարք`,
+        topic: `Ֆիզիկական և քիմիական երևույթներ`,
+        shape: `ball`,
+        x: 149,
+        y: 492,
+        colorVar: `--orn-crimson`,
+        darkInk: false,
+        question: `Ես մագնիսի կողմից ձգվող կարևոր մետաղ եմ (Z = 26, Ar = 56), սակայն խոնավ օդում դանդաղ պատվում եմ շագանակագույն ժանգով։ Ի՞նչ երևույթ է երկաթի ժանգոտումը։`,
+        options: [
+          `Ֆիզիկական երևույթ`,
+          `Քիմիական ռեակցիա`,
+          `Երկաթի հալում`,
+          `Մագնիսացում`
+        ],
+        correct: 1,
+        hint: `Ժանգոտելիս երկաթը վերածվում է այլ հատկություններ ունեցող նոր նյութի՝ կորցնելով մետաղական փայլն ու ամրությունը։`,
+        explanation: `Ճիշտ է։ Երկաթի ձգվելը մագնիսով ֆիզիկական է, իսկ ժանգոտումը՝ դանդաղ ընթացող քիմիական ռեակցիա։`,
+        facts: [`Z = 26`, `Ar = 56`, `Մետաղ`, `Դանդաղ օքսիդացում (ժանգ)`]
+      },
+      {
+        id: `Cu`,
+        symbol: `Cu`,
+        zLabel: `Z=29`,
+        name: `Պղինձ`,
+        tier: 4,
+        tierName: `🌲 4-րդ շարք`,
+        topic: `Լաբորատոր փորձ (Պղնձի օքսիդացում)`,
+        shape: `ball`,
+        x: 222,
+        y: 482,
+        colorVar: `--orn-tangerine`,
+        darkInk: false,
+        question: `Ես կարմրավուն, լավ էլեկտրահաղորդիչ մետաղ եմ (Z = 29, Ar = 64)։ Լաբորատոր աշխատանքում պղնձե լարը տաքացնելիս սևանում է։ Ո՞ր նյութն է առաջանում սև փառի տեսքով։`,
+        options: [
+          `Պղնձի (II) օքսիդ (CuO)`,
+          `Կերակրի աղ (NaCl)`,
+          `Մաքուր ածխածին`,
+          `Պղնձե գամ`
+        ],
+        correct: 0,
+        hint: `Տաքանալիս պղինձը միանում է օդի թթվածնին՝ 2Cu + O₂ = 2CuO։`,
+        explanation: `Շատ ճիշտ է։ Պղինձը թթվածնի հետ տաքացնելիս առաջացնում է սև գույնի պղնձի (II) օքսիդ՝ CuO։`,
+        facts: [`Z = 29`, `Ar = 64`, `Լավ էլեկտրահաղորդիչ`, `Լաբ. փորձ՝ Cu → CuO`]
+      },
+      {
+        id: `Ag`,
+        symbol: `Ag`,
+        zLabel: `Z=47`,
+        name: `Արծաթ`,
+        tier: 4,
+        tierName: `🌲 4-րդ շարք`,
+        topic: `Քիմիական տարրերի նշաններ`,
+        shape: `ball`,
+        x: 295,
+        y: 476,
+        colorVar: `--orn-sky`,
+        darkInk: false,
+        question: `Իմ անունը լատիներեն «Argentum» է (Z = 47, Ar = 108)։ Ես սպիտակ մետաղական փայլ և ամենաբարձր էլեկտրահաղորդականություն ունեցող մետաղն եմ։ Ո՞րն է իմ քիմիական նշանը։`,
+        options: [
+          `Au`,
+          `Al`,
+          `Ag`,
+          `Ar`
+        ],
+        correct: 2,
+        hint: `Նշանը կազմված է «Argentum» բառի առաջին և երրորդ տառերից։`,
+        explanation: `Գերազա՛նց է։ Արծաթի նշանն է Ag (Argentum), իսկ Au-ն ոսկին է, Al-ը՝ ալյումինը, Ar-ը՝ արգոնը։`,
+        facts: [`Z = 47`, `Ar = 108`, `Լատ. Argentum`, `#1 էլեկտրահաղորդիչ`]
+      },
+      {
+        id: `Au`,
+        symbol: `Au`,
+        zLabel: `Z=79`,
+        name: `Ոսկի`,
+        tier: 4,
+        tierName: `🌲 4-րդ շարք`,
+        topic: `Մետաղների ֆիզիկական հատկություններ`,
+        shape: `ball`,
+        x: 368,
+        y: 482,
+        colorVar: `--orn-gold`,
+        darkInk: true,
+        question: `Իմ լատիներեն անունն է «Aurum» (Z = 79, Ar = 197)։ Ես չեմ ժանգոտում և կարող եմ գլանվել միկրոմետրից էլ բարակ թերթիկների։ Մետաղների ո՞ր հատկությունն է դա ապահովում։`,
+        options: [
+          `Գազային ագրեգատային վիճակը`,
+          `Կռելիությունը և կոփելիությունը`,
+          `Սուր հոտը`,
+          `Ջրում լուծելիությունը`
+        ],
+        correct: 1,
+        hint: `Մետաղները հարվածելիս չեն փշրվում, այլ տափակում ու ձգվում են։`,
+        explanation: `Ճիշտ է։ Մետաղների կարևոր հատկություններից են փայլը, կռելիությունը, կոփելիությունը և ջերմա/էլեկտրահաղորդականությունը։`,
+        facts: [`Z = 79`, `Ar = 197`, `Լատ. Aurum`, `Բարձր կռելիություն`]
+      },
+      {
+        id: `MgSr`,
+        symbol: `Mg/Sr`,
+        zLabel: `Z=12·38`,
+        name: `Մագնեզիում և Ստրոնցիում`,
+        tier: 4,
+        tierName: `🌲 4-րդ շարք`,
+        topic: `Տոնական հրավառություն և վալենտականություն`,
+        shape: `ball`,
+        x: 441,
+        y: 492,
+        colorVar: `--orn-emerald`,
+        darkInk: false,
+        question: `Տոնական հրավառության սպիտակ կայծերը տալիս է Մագնեզիումը (Mg, Z = 12), իսկ վառ կարմիր բոցը՝ Ստրոնցիումը (Sr, Z = 38)։ Mg-ի այրումից գոյանում է MgO։ Ո՞րն է Mg-ի վալենտականությունը MgO-ում։`,
+        options: [
+          `I`,
+          `II`,
+          `III`,
+          `IV`
+        ],
+        correct: 1,
+        hint: `Հիշի՛ր՝ թթվածինը II վալենտ է, իսկ մեկ Mg ատոմը միացել է մեկ O ատոմի հետ։`,
+        explanation: `Հրաշալի՛ է։ Երկուսն էլ ՊՀ-ի II խմբի մետաղներ են և միացություններում ցուցաբերում են II վալենտականություն։`,
+        facts: [`Mg (Z=12, Ar=24)`, `Sr (Z=38, Ar=88)`, `II խումբ · Վալենտ. II`, `Հրավառության գույներ`]
+      },
+      {
+        id: `H2O`,
+        symbol: `H₂O`,
+        zLabel: `Mr=18`,
+        name: `Ջուր`,
+        tier: 5,
+        tierName: `🪵 Բուն (Մոլեկուլներ)`,
+        topic: `Հարաբերական մոլեկուլային զանգված (Mr)`,
+        shape: `plaque`,
+        x: 196,
+        y: 630,
+        colorVar: `--orn-sky`,
+        darkInk: false,
+        question: `Տոնածառի կյանքի աղբյուրը ջուրն է՝ H₂O, որի մոլեկուլում H–O–H կապի անկյունը 104.5° է։ Հաշվի՛ր ջրի հարաբերական մոլեկուլային զանգվածը (Mr), եթե Ar(H) = 1 և Ar(O) = 16։`,
+        options: [
+          `17`,
+          `18`,
+          `16`,
+          `20`
+        ],
+        correct: 1,
+        hint: `Mr(H₂O) = 2 × Ar(H) + 1 × Ar(O)։ Հաշվի՛ր երկու ջրածնի և մեկ թթվածնի զանգվածների գումարը։`,
+        explanation: `Ճիշտ է։ Mr(H₂O) = 2 × 1 + 16 = 18։ Ջրի մոլեկուլն ունի անկյունային երկրաչափական ձև (104.5°)։`,
+        facts: [`Բանաձև՝ H₂O`, `Mr = 18`, `Անկյունը՝ 104.5°`, `Բարդ նյութ`]
+      },
+      {
+        id: `CO2`,
+        symbol: `CO₂`,
+        zLabel: `Mr=44`,
+        name: `Ածխաթթու գազ`,
+        tier: 5,
+        tierName: `🪵 Բուն (Մոլեկուլներ)`,
+        topic: `Գազային ռեակցիաներ և Mr`,
+        shape: `plaque`,
+        x: 295,
+        y: 630,
+        colorVar: `--orn-grape`,
+        darkInk: false,
+        question: `Փրփրացող ռեակցիաներում (սոդա + քացախ) անջատվում է ածխաթթու գազ՝ CO₂ (գծային մոլեկուլ, 180°)։ Հաշվի՛ր նրա հարաբերական մոլեկուլային զանգվածը (Mr), եթե Ar(C) = 12, Ar(O) = 16։`,
+        options: [
+          `28`,
+          `32`,
+          `44`,
+          `48`
+        ],
+        correct: 2,
+        hint: `Mr(CO₂) = Ar(C) + 2 × Ar(O) = 12 + 2 × 16։`,
+        explanation: `Շատ ճիշտ է։ Mr(CO₂) = 12 + 32 = 44։ CO₂-ը օդից ծանր գազ է և մասնակցում է բույսերի ֆոտոսինթեզին։`,
+        facts: [`Բանաձև՝ CO₂`, `Mr = 44`, `Գծային ձև (180°)`]
+      },
+      {
+        id: `ORG`,
+        symbol: `CH₄`,
+        zLabel: `Օրգ.`,
+        name: `Օրգանական նյութեր (Մեթան)`,
+        tier: 5,
+        tierName: `🪵 Բուն (Մոլեկուլներ)`,
+        topic: `Զանգվածային բաժին (ω) և օրգանական նյութեր`,
+        shape: `plaque`,
+        x: 394,
+        y: 630,
+        colorVar: `--orn-pink`,
+        darkInk: false,
+        question: `Բնի հիմքում օրգանական նյութերն են (թաղանթանյութ, շաքար, մեթան՝ CH₄)։ Մեթանն այրվում է կապույտ բոցով։ Ի՞նչ զանգվածային բաժին (ω) ունի ածխածինը CH₄-ում (Ar(C)=12, Mr(CH₄)=16)։`,
+        options: [
+          `50%`,
+          `75%`,
+          `25%`,
+          `80%`
+        ],
+        correct: 1,
+        hint: `Կիրառի՛ր բանաձևը՝ ω(C) = (Ar(C) / Mr(CH₄)) × 100% = (12 / 16) × 100%։`,
+        explanation: `Գերազա՛նց է։ ω(C) = (12 / 16) × 100% = 75%։ Մեթանի մոլեկուլն ունի կանոնավոր տետրաէդրի ձև (109.5°)։`,
+        facts: [`CH₄ (Mr = 16)`, `ω(C) = 75%`, `Տետրաէդր (109.5°)`, `Օրգանական նյութեր`]
+      }
+    ];
+
+    const LETTERS = [`ա`, `բ`, `գ`, `դ`];
+
+    let appState = {
+      solvedIds: [],
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      attempts: {},
+      currentId: `H`,
+      filter: `all`,
+      snowEnabled: true
+    };
+
+    let selectedWrongIndices = [];
+    let snowAnimId = null;
+    let fireworksAnimId = null;
+    let snowParticles = [];
+    let fireworkParticles = [];
+    let fireworkRockets = [];
+    let fireworksStopTimer = null;
+
+    function getItemById(id) {
+      return TREE_ITEMS.find(function (item) { return item.id === id; }) || TREE_ITEMS[0];
+    }
+
+    function isSolved(id) {
+      return appState.solvedIds.indexOf(id) !== -1;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            solvedIds: appState.solvedIds,
+            score: appState.score,
+            streak: appState.streak,
+            bestStreak: appState.bestStreak,
+            attempts: appState.attempts,
+            currentId: appState.currentId,
+            snowEnabled: appState.snowEnabled
+          });
+        } catch (err) {
+          // Safe fallback if state payload rejects
+        }
+      }
+    }
+
+    function buildTreeSvgSlots() {
+      const layer = document.getElementById(`tree-ornaments-layer`);
+      if (!layer) return;
+
+      const svgNS = `http://www.w3.org/2000/svg`;
+      layer.innerHTML = ``;
+
+      TREE_ITEMS.forEach(function (item) {
+        const g = document.createElementNS(svgNS, `g`);
+        g.setAttribute(`class`, `ornament-slot`);
+        g.setAttribute(`id`, `slot-${item.id}`);
+        g.setAttribute(`tabindex`, `0`);
+        g.setAttribute(`role`, `button`);
+        g.setAttribute(`aria-label`, `${item.name} (${item.symbol}), ${item.tierName}`);
+        g.addEventListener(`click`, function () { selectCard(item.id); });
+        g.addEventListener(`keydown`, function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectCard(item.id);
+          }
+        });
+
+        const fillVal = `var(${item.colorVar})`;
+        const inkClass = item.darkInk ? `dark-ink` : ``;
+
+        if (item.shape === `star`) {
+          const starPath = starPolygonPath(item.x, item.y, 35, 16, 5);
+          const haloPath = starPolygonPath(item.x, item.y, 43, 21, 5);
+          g.innerHTML = `
+            <path class="slot-active-halo" d="${haloPath}" />
+            <path class="slot-focus-ring" d="${haloPath}" />
+            <g class="slot-empty-group">
+              <path class="slot-empty-shape" d="${starPath}" />
+              <!--text class="slot-empty-text" x="${item.x}" y="${item.y + 5}">${item.symbol}</text-->
+              <text class="slot-empty-text" x="${item.x}" y="${item.y + 5}"></text>
+
+            </g>
+            <g class="slot-filled-group">
+              <circle cx="${item.x}" cy="${item.y}" r="38" fill="${fillVal}" opacity="0.22" />
+              <path d="${starPath}" fill="${fillVal}" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />
+              <circle class="sparkle-burst" cx="${item.x - 30}" cy="${item.y - 24}" r="3.5" />
+              <circle class="sparkle-burst" cx="${item.x + 32}" cy="${item.y - 18}" r="3" />
+              <text class="ornament-symbol ${inkClass}" x="${item.x}" y="${item.y + 2}">${item.symbol}</text>
+              <text class="ornament-z ${inkClass}" x="${item.x}" y="${item.y + 13}">${item.zLabel}</text>
+            </g>
+          `;
+        } else if (item.shape === `plaque`) {
+          const w = 88;
+          const h = 46;
+          const rx = item.x - w / 2;
+          const ry = item.y - h / 2;
+          g.innerHTML = `
+            <rect class="slot-active-halo" x="${rx - 5}" y="${ry - 5}" width="${w + 10}" height="${h + 10}" rx="26" />
+            <rect class="slot-focus-ring" x="${rx - 5}" y="${ry - 5}" width="${w + 10}" height="${h + 10}" rx="26" />
+            <g class="slot-empty-group">
+              <rect class="slot-empty-shape" x="${rx}" y="${ry}" width="${w}" height="${h}" rx="23" />
+              <!--text class="slot-empty-text" x="${item.x}" y="${item.y + 5}">${item.symbol}</text-->
+               <text class="slot-empty-text" x="${item.x}" y="${item.y + 5}"></text>
+            </g>
+            <g class="slot-filled-group">
+              <rect x="${rx - 3}" y="${ry - 3}" width="${w + 6}" height="${h + 6}" rx="25" fill="${fillVal}" opacity="0.25" />
+              <rect x="${rx}" y="${ry}" width="${w}" height="${h}" rx="23" fill="${fillVal}" stroke="var(--surface-container-low)" stroke-width="2.5" />
+              <rect class="ornament-shine" x="${rx + 10}" y="${ry + 5}" width="${w - 20}" height="7" rx="4" />
+              <text class="ornament-symbol ${inkClass}" x="${item.x}" y="${item.y + 1}">${item.symbol}</text>
+              <text class="ornament-z ${inkClass}" x="${item.x}" y="${item.y + 14}">${item.zLabel}</text>
+            </g>
+          `;
+        } else {
+          const r = 25;
+          g.innerHTML = `
+            <circle class="slot-active-halo" cx="${item.x}" cy="${item.y}" r="${r + 6}" />
+            <circle class="slot-focus-ring" cx="${item.x}" cy="${item.y}" r="${r + 6}" />
+            <g class="slot-empty-group">
+              <rect class="ornament-cap" x="${item.x - 6}" y="${item.y - r - 6}" width="12" height="7" rx="3" opacity="0.45" />
+              <circle class="slot-empty-shape" cx="${item.x}" cy="${item.y}" r="${r}" />
+              <!--text class="slot-empty-text" x="${item.x}" y="${item.y + 5}">${item.symbol}</text-->
+              <text class="slot-empty-text" x="${item.x}" y="${item.y + 5}"></text>
+            </g>
+            <g class="slot-filled-group">
+              <circle cx="${item.x}" cy="${item.y}" r="${r + 6}" fill="${fillVal}" opacity="0.24" />
+              <rect class="ornament-cap" x="${item.x - 6}" y="${item.y - r - 6}" width="12" height="7" rx="3" />
+              <circle cx="${item.x}" cy="${item.y}" r="${r}" fill="${fillVal}" stroke="var(--surface-container-low)" stroke-width="2.2" />
+              <ellipse class="ornament-shine" cx="${item.x - 7}" cy="${item.y - 9}" rx="7" ry="4" transform="rotate(-28 ${item.x - 7} ${item.y - 9})" />
+              <text class="ornament-symbol ${inkClass}" x="${item.x}" y="${item.y + 2}">${item.symbol}</text>
+              <text class="ornament-z ${inkClass}" x="${item.x}" y="${item.y + 14}">${item.zLabel}</text>
+            </g>
+          `;
+        }
+
+        layer.appendChild(g);
+      });
+    }
+
+    function starPolygonPath(cx, cy, outerR, innerR, points) {
+      let d = ``;
+      for (let i = 0; i < points * 2; i++) {
+        const radius = i % 2 === 0 ? outerR : innerR;
+        const angle = (Math.PI / points) * i - Math.PI / 2;
+        const px = (cx + Math.cos(angle) * radius).toFixed(1);
+        const py = (cy + Math.sin(angle) * radius).toFixed(1);
+        d += (i === 0 ? `M ` : ` L `) + `${px} ${py}`;
+      }
+      return d + ` Z`;
+    }
+
+    function selectCard(id) {
+      appState.currentId = id;
+      selectedWrongIndices = [];
+      renderAll();
+      persistState();
+    }
+
+    function setFilter(mode) {
+      appState.filter = mode;
+      const allBtn = document.getElementById(`filter-all`);
+      const todoBtn = document.getElementById(`filter-todo`);
+      const doneBtn = document.getElementById(`filter-done`);
+      if (allBtn) allBtn.classList.toggle(`active`, mode === `all`);
+      if (todoBtn) todoBtn.classList.toggle(`active`, mode === `todo`);
+      if (doneBtn) doneBtn.classList.toggle(`active`, mode === `done`);
+      renderDeck();
+    }
+
+    function submitAnswer(optionIdx) {
+      const item = getItemById(appState.currentId);
+      if (!item || isSolved(item.id)) return;
+
+      appState.attempts[item.id] = (appState.attempts[item.id] || 0) + 1;
+
+      if (optionIdx === item.correct) {
+        const firstTry = appState.attempts[item.id] === 1;
+        const earned = firstTry ? 100 : 60;
+        appState.score += earned;
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) {
+          appState.bestStreak = appState.streak;
+        }
+        appState.solvedIds.push(item.id);
+        selectedWrongIndices = [];
+
+        renderAll();
+        persistState();
+
+        if (appState.solvedIds.length === TREE_ITEMS.length) {
+          launchFireworksShow();
+        }
+      } else {
+        appState.streak = 0;
+        if (selectedWrongIndices.indexOf(optionIdx) === -1) {
+          selectedWrongIndices.push(optionIdx);
+        }
+        renderQuestionCard();
+        renderScoreboard();
+        persistState();
+      }
+    }
+
+    function goToNextUnsolved() {
+      const currentIdx = TREE_ITEMS.findIndex(function (it) { return it.id === appState.currentId; });
+      for (let offset = 1; offset <= TREE_ITEMS.length; offset++) {
+        const candidate = TREE_ITEMS[(currentIdx + offset) % TREE_ITEMS.length];
+        if (!isSolved(candidate.id)) {
+          selectCard(candidate.id);
+          return;
+        }
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Հաստատե՞լ զրոյացումը`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-arm`);
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = btn.id === `reset-tree-btn` ? `Նորից սկսել` : `Նորից խաղալ`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = btn.id === `reset-tree-btn` ? `Նորից սկսել` : `Նորից խաղալ`;
+
+      appState.solvedIds = [];
+      appState.score = 0;
+      appState.streak = 0;
+      appState.attempts = {};
+      appState.currentId = `H`;
+      selectedWrongIndices = [];
+      stopFireworksShow();
+      renderAll();
+      persistState();
+    }
+
+    function toggleSnow() {
+      appState.snowEnabled = !appState.snowEnabled;
+      updateSnowButton();
+      if (appState.snowEnabled) {
+        startSnowLoop();
+      } else {
+        stopSnowLoop();
+      }
+      persistState();
+    }
+
+    function updateSnowButton() {
+      const btn = document.getElementById(`snow-toggle-btn`);
+      if (!btn) return;
+      btn.setAttribute(`aria-pressed`, appState.snowEnabled ? `true` : `false`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = appState.snowEnabled ? `Ձյուն՝ միացված` : `Ձյուն՝ անջատված`;
+    }
+
+    function renderScoreboard() {
+      const solvedCount = appState.solvedIds.length;
+      const totalCount = TREE_ITEMS.length;
+      const pct = Math.round((solvedCount / totalCount) * 100);
+
+      const progEl = document.getElementById(`stat-progress`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const scoreEl = document.getElementById(`stat-score`);
+      const streakEl = document.getElementById(`stat-streak`);
+      const statusBadge = document.getElementById(`tree-status-badge`);
+      const victoryBanner = document.getElementById(`victory-banner`);
+      const victorySummary = document.getElementById(`victory-summary`);
+
+      if (progEl) progEl.textContent = `${solvedCount} / ${totalCount}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (scoreEl) scoreEl.textContent = `${appState.score}`;
+      if (streakEl) streakEl.textContent = `Անընդմեջ ճիշտ՝ ${appState.streak} (ռեկորդ՝ ${appState.bestStreak})`;
+      if (statusBadge) {
+        statusBadge.textContent = solvedCount === totalCount
+          ? `Տոնածառն ամբողջությամբ փայլում է`
+          : `Մնացել է ${totalCount - solvedCount} զարդ`;
+      }
+      if (victoryBanner) {
+        victoryBanner.classList.toggle(`visible`, solvedCount === totalCount);
+      }
+      if (victorySummary && solvedCount === totalCount) {
+        victorySummary.textContent = `Դու հավաքեցիր ${appState.score} միավոր (ռեկորդային շարք՝ ${appState.bestStreak}) և ավարտեցիր 7-րդ դասարանի քիմիայի տոնածառը։`;
+      }
+    }
+
+    function renderTreeState() {
+      TREE_ITEMS.forEach(function (item) {
+        const slot = document.getElementById(`slot-${item.id}`);
+        if (!slot) return;
+        slot.classList.toggle(`solved`, isSolved(item.id));
+        slot.classList.toggle(`active`, appState.currentId === item.id);
+      });
+
+      // Light up tier garlands when all items in that tier are solved
+      [1, 2, 3, 4].forEach(function (tierNum) {
+        const tierItems = TREE_ITEMS.filter(function (it) { return it.tier === tierNum; });
+        const allTierSolved = tierItems.every(function (it) { return isSolved(it.id); });
+        const garland = document.getElementById(`garland-${tierNum}`);
+        if (garland) garland.classList.toggle(`lit`, allTierSolved);
+      });
+
+      renderPassport();
+    }
+
+    function renderPassport() {
+      const item = getItemById(appState.currentId);
+      const titleEl = document.getElementById(`passport-title`);
+      const badgeEl = document.getElementById(`passport-badge`);
+      const descEl = document.getElementById(`passport-desc`);
+      const factsEl = document.getElementById(`passport-facts`);
+      if (!titleEl || !badgeEl || !descEl || !factsEl) return;
+
+      if (isSolved(item.id)) {
+        titleEl.textContent = `${item.name} (${item.symbol})`;
+        badgeEl.textContent = `Զարդարված է`;
+        badgeEl.style.background = `var(--positive-soft)`;
+        badgeEl.style.color = `var(--positive)`;
+        descEl.textContent = item.explanation;
+        factsEl.innerHTML = item.facts.map(function (fact) {
+          return `<span class="fact-pill">${fact}</span>`;
+        }).join(``);
+      } else {
+        titleEl.textContent = `${item.name} (${item.symbol}) — ${item.tierName}`;
+        badgeEl.textContent = `Փակ է`;
+        badgeEl.style.background = `var(--primary-container)`;
+        badgeEl.style.color = `var(--on-primary-container)`;
+        descEl.textContent = `Պատասխանի՛ր աջ վահանակի հարցին՝ ${item.name} զարդը տոնածառին ամրացնելու և նրա քիմիական անձնագիրը բացելու համար։`;
+        factsEl.innerHTML = ``;
+      }
+    }
+
+    function renderQuestionCard() {
+      const item = getItemById(appState.currentId);
+      const solved = isSolved(item.id);
+
+      const tierBadge = document.getElementById(`q-tier-badge`);
+      const targetTag = document.getElementById(`q-target-tag`);
+      const topicTag = document.getElementById(`q-topic-tag`);
+      const qText = document.getElementById(`question-text`);
+      const optList = document.getElementById(`options-list`);
+      const fbBox = document.getElementById(`feedback-box`);
+      const fbTitle = document.getElementById(`feedback-title`);
+      const fbBody = document.getElementById(`feedback-body`);
+      const fbActions = document.getElementById(`feedback-actions`);
+
+      if (!tierBadge || !targetTag || !topicTag || !qText || !optList || !fbBox || !fbTitle || !fbBody || !fbActions) return;
+
+      tierBadge.textContent = item.tierName;
+      targetTag.textContent = `${item.name} (${item.symbol} · ${item.zLabel})`;
+      topicTag.textContent = item.topic;
+      qText.textContent = item.question;
+
+      optList.innerHTML = ``;
+      item.options.forEach(function (optText, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `option-btn`;
+
+        if (solved && idx === item.correct) {
+          btn.classList.add(`correct`);
+        } else if (!solved && selectedWrongIndices.indexOf(idx) !== -1) {
+          btn.classList.add(`wrong`);
+        }
+
+        if (solved) {
+          btn.disabled = true;
+        }
+
+        btn.innerHTML = `<span class="option-letter">${LETTERS[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener(`click`, function () { submitAnswer(idx); });
+        optList.appendChild(btn);
+      });
+
+      fbBox.classList.remove(`visible`, `success`, `retry`);
+      fbActions.innerHTML = ``;
+
+      if (solved) {
+        fbBox.classList.add(`visible`, `success`);
+        fbTitle.textContent = `✨ Բրավո՛։ Զարդը տեղադրվեց տոնածառին։`;
+        fbBody.textContent = item.explanation;
+        if (appState.solvedIds.length < TREE_ITEMS.length) {
+          const nextBtn = document.createElement(`button`);
+          nextBtn.type = `button`;
+          nextBtn.className = `btn btn-primary`;
+          nextBtn.textContent = `Հաջորդ անհայտ զարդը →`;
+          nextBtn.addEventListener(`click`, goToNextUnsolved);
+          fbActions.appendChild(nextBtn);
+        }
+      } else if (selectedWrongIndices.length > 0) {
+        fbBox.classList.add(`visible`, `retry`);
+        fbTitle.textContent = `Փորձի՛ր ևս մեկ անգամ`;
+        fbBody.textContent = `Հուշում․ ${item.hint}`;
+      }
+    }
+
+    function renderDeck() {
+      const grid = document.getElementById(`deck-grid`);
+      if (!grid) return;
+
+      const filtered = TREE_ITEMS.filter(function (item) {
+        if (appState.filter === `todo`) return !isSolved(item.id);
+        if (appState.filter === `done`) return isSolved(item.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const emptyMsg = appState.filter === `todo`
+          ? `Բոլոր 18 հարցերը հաջողությամբ լուծված են։`
+          : `Դեռ ոչ մի զարդ տեղադրված չէ։ Ընտրի՛ր «Բոլորը» և սկսի՛ր։`;
+        grid.innerHTML = `<p style="grid-column: 1 / -1; margin: 0; color: var(--on-surface-variant);">${emptyMsg}</p>`;
+        return;
+      }
+
+      grid.innerHTML = ``;
+      filtered.forEach(function (item) {
+        const solved = isSolved(item.id);
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `mini-card`;
+        if (solved) btn.classList.add(`solved`);
+        if (appState.currentId === item.id) btn.classList.add(`active`);
+        btn.setAttribute(`aria-label`, `${item.name} (${item.symbol}), ${solved ? `զարդարված է` : `չզարդարված`}`);
+
+        const statusMark = solved ? `✓` : `○`;
+        btn.innerHTML = `
+          <div class="mini-card-top">
+            <span class="mini-symbol">${item.symbol}</span>
+            <span class="mini-z">${item.zLabel} ${statusMark}</span>
+          </div>
+          <span class="mini-name">${item.name}</span>
+        `;
+        btn.addEventListener(`click`, function () { selectCard(item.id); });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderAll() {
+      renderScoreboard();
+      renderTreeState();
+      renderQuestionCard();
+      renderDeck();
+    }
+
+    /* Gentle Snow Effect on Tree Stage */
+    function initSnowParticles(width, height) {
+      snowParticles = [];
+      for (let i = 0; i < 36; i++) {
+        snowParticles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 1.5 + Math.random() * 2.5,
+          speedY: 0.35 + Math.random() * 0.65,
+          driftX: (Math.random() - 0.5) * 0.35,
+          alpha: 0.45 + Math.random() * 0.45
+        });
+      }
+    }
+
+    function startSnowLoop() {
+      const canvas = document.getElementById(`snow-canvas`);
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        return;
+      }
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = canvas.offsetWidth || 500;
+      canvas.height = canvas.offsetHeight || 520;
+      if (snowParticles.length === 0) {
+        initSnowParticles(canvas.width, canvas.height);
+      }
+
+      const snowColor = getComputedStyle(document.documentElement).getPropertyValue(`--tree-snow-cap`).trim();
+
+      function step() {
+        if (!appState.snowEnabled) return;
+        const w = canvas.offsetWidth || canvas.width;
+        const h = canvas.offsetHeight || canvas.height;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < snowParticles.length; i++) {
+          const p = snowParticles[i];
+          p.y += p.speedY;
+          p.x += p.driftX;
+          if (p.y > canvas.height + 6) {
+            p.y = -6;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 6) p.x = -6;
+          if (p.x < -6) p.x = canvas.width + 6;
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = snowColor;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        snowAnimId = requestAnimationFrame(step);
+      }
+
+      cancelAnimationFrame(snowAnimId);
+      snowAnimId = requestAnimationFrame(step);
+    }
+
+    function stopSnowLoop() {
+      cancelAnimationFrame(snowAnimId);
+      const canvas = document.getElementById(`snow-canvas`);
+      if (canvas) {
+        const ctx = canvas.getContext(`2d`);
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* Fireworks Celebration (Magnesium white-gold, Strontium crimson, Copper sky, Pink) */
+    function launchFireworksShow() {
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        return;
+      }
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const styles = getComputedStyle(document.documentElement);
+      const palette = [
+        styles.getPropertyValue(`--orn-pink`).trim(),
+        styles.getPropertyValue(`--orn-gold`).trim(),
+        styles.getPropertyValue(`--orn-sky`).trim(),
+        styles.getPropertyValue(`--orn-crimson`).trim(),
+        styles.getPropertyValue(`--orn-emerald`).trim(),
+        styles.getPropertyValue(`--orn-grape`).trim()
+      ];
+
+      fireworkParticles = [];
+      fireworkRockets = [];
+      clearTimeout(fireworksStopTimer);
+
+      function spawnBurst(bx, by) {
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const count = 36;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 2.2 + Math.random() * 4.2;
+          fireworkParticles.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.012,
+            color: color,
+            size: 2.5 + Math.random() * 2.5
+          });
+        }
+      }
+
+      for (let b = 0; b < 6; b++) {
+        setTimeout(function () {
+          spawnBurst(
+            canvas.width * (0.18 + Math.random() * 0.64),
+            canvas.height * (0.16 + Math.random() * 0.34)
+          );
+        }, b * 360);
+      }
+
+      function renderFireworks() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+          const p = fireworkParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            fireworkParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (fireworkParticles.length > 0) {
+          fireworksAnimId = requestAnimationFrame(renderFireworks);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      cancelAnimationFrame(fireworksAnimId);
+      fireworksAnimId = requestAnimationFrame(renderFireworks);
+
+      fireworksStopTimer = setTimeout(function () {
+        // Ensures loop completes cleanly after bursts fade
+      }, 3600);
+    }
+
+    function stopFireworksShow() {
+      cancelAnimationFrame(fireworksAnimId);
+      clearTimeout(fireworksStopTimer);
+      fireworkParticles = [];
+      const canvas = document.getElementById(`fireworks-canvas`);
+      if (canvas) {
+        const ctx = canvas.getContext(`2d`);
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    async function initApp() {
+      buildTreeSvgSlots();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.solvedIds)) appState.solvedIds = saved.solvedIds;
+            if (typeof saved.score === `number`) appState.score = saved.score;
+            if (typeof saved.streak === `number`) appState.streak = saved.streak;
+            if (typeof saved.bestStreak === `number`) appState.bestStreak = saved.bestStreak;
+            if (saved.attempts && typeof saved.attempts === `object`) appState.attempts = saved.attempts;
+            if (typeof saved.currentId === `string`) appState.currentId = saved.currentId;
+            if (typeof saved.snowEnabled === `boolean`) appState.snowEnabled = saved.snowEnabled;
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      updateSnowButton();
+      renderAll();
+
+      if (appState.snowEnabled) {
+        startSnowLoop();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
